@@ -14,6 +14,7 @@ services:
       UPLOAD_DIR: /data/uploads
     volumes:
       - receiptrush_uploads:/data/uploads
+      - ../../.git:/repo-git:ro
     ports:
       - "127.0.0.1:3430:3000"
     depends_on:
