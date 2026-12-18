@@ -1,0 +1,2243 @@
+{
+ "source": "TEST-DATA.md section 3 + DESIGN.md 4.1/5.3/5.4 · shared by web/lib/answer.test.ts and ai/eval/test_answer.py",
+ "to_int": [
+  [
+   "60.000",
+   60000
+  ],
+  [
+   "Rp 1,346,000",
+   1346000
+  ],
+  [
+   "abc",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   null,
+   null
+  ],
+  [
+   "0",
+   0
+  ],
+  [
+   "-5",
+   5
+  ],
+  [
+   "007",
+   7
+  ],
+  [
+   "12345678901234567890123",
+   "12345678901234567890123"
+  ],
+  [
+   true,
+   null
+  ],
+  [
+   [
+    "1",
+    null,
+    "2"
+   ],
+   12
+  ],
+  [
+   {
+    "a": "1"
+   },
+   null
+  ]
+ ],
+ "cases": [
+  {
+   "id": "TC-ANS-1",
+   "desc": "2 items, total 60.000 (value tokens = TC-CONF-3)",
+   "text": "{\"items\": [{\"name\": \"Nasi Goreng\", \"qty\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Es Teh\", \"qty\": \"1\", \"price\": \"25.000\"}], \"total\": \"60.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Nas",
+     "logprob": -0.3
+    },
+    {
+     "token": "i Gore",
+     "logprob": -0.3
+    },
+    {
+     "token": "ng\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "qty\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"1\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "price\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"35.",
+     "logprob": -0.3
+    },
+    {
+     "token": "000\"},",
+     "logprob": -0.3
+    },
+    {
+     "token": " {\"nam",
+     "logprob": -0.3
+    },
+    {
+     "token": "e\": \"E",
+     "logprob": -0.3
+    },
+    {
+     "token": "s Teh\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"qty",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"1\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"pri",
+     "logprob": -0.3
+    },
+    {
+     "token": "ce\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "25.000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "60",
+     "logprob": -0.031
+    },
+    {
+     "token": ".000",
+     "logprob": -0.015
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000
+    },
+    "answer": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000,
+     "conf_pct": 95
+    },
+    "selected": [
+     "60",
+     ".000"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-2",
+   "desc": "total Rp 1,346,000 → 1346000 (R1 WARN in rules.ts)",
+   "text": "{\"items\": [{\"name\": \"Wagyu Set\", \"qty\": \"1\", \"price\": \"Rp 1,000,000\"}, {\"name\": \"Wine\", \"qty\": \"1\", \"price\": \"Rp 346,000\"}], \"total\": \"Rp 1,346,000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Wag",
+     "logprob": -0.3
+    },
+    {
+     "token": "yu Set",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"qt",
+     "logprob": -0.3
+    },
+    {
+     "token": "y\": \"1",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"pr",
+     "logprob": -0.3
+    },
+    {
+     "token": "ice\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"Rp 1,",
+     "logprob": -0.3
+    },
+    {
+     "token": "000,00",
+     "logprob": -0.3
+    },
+    {
+     "token": "0\"}, {",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Win",
+     "logprob": -0.3
+    },
+    {
+     "token": "e\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"Rp 3",
+     "logprob": -0.3
+    },
+    {
+     "token": "46,000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "Rp 1,346,000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 1346000,
+     "n_items": 2,
+     "sum_items": 1346000
+    },
+    "answer": {
+     "total": 1346000,
+     "n_items": 2,
+     "sum_items": 1346000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "Rp 1,346,000"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-3",
+   "desc": "total null → T null (R4 INVALID) · null token = TC-CONF-5",
+   "text": "{\"items\": [{\"name\": \"Nasi Goreng\", \"qty\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Es Teh\", \"qty\": \"1\", \"price\": \"25.000\"}], \"total\": null}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Nas",
+     "logprob": -0.3
+    },
+    {
+     "token": "i Gore",
+     "logprob": -0.3
+    },
+    {
+     "token": "ng\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "qty\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"1\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "price\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"35.",
+     "logprob": -0.3
+    },
+    {
+     "token": "000\"},",
+     "logprob": -0.3
+    },
+    {
+     "token": " {\"nam",
+     "logprob": -0.3
+    },
+    {
+     "token": "e\": \"E",
+     "logprob": -0.3
+    },
+    {
+     "token": "s Teh\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"qty",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"1\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"pri",
+     "logprob": -0.3
+    },
+    {
+     "token": "ce\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "25.000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "null",
+     "logprob": -2.3
+    },
+    {
+     "token": "}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": null,
+     "n_items": 2,
+     "sum_items": 60000
+    },
+    "answer": {
+     "total": null,
+     "n_items": 2,
+     "sum_items": 60000,
+     "conf_pct": 10
+    },
+    "selected": [
+     "null"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-4",
+   "desc": "total abc → no digits left = null (INVALID)",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"abc\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "abc",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": null,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": null,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-5",
+   "desc": "total 0 → 0 (INVALID because T ≤ 0) · logprob 0.0 = TC-CONF-2",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"0\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "0",
+     "logprob": 0.0
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 0,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 0,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 100
+    },
+    "selected": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-6",
+   "desc": "items is a single object = 1 item · value tokens = TC-CONF-4",
+   "text": "{\"items\": {\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}, \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": {\"",
+     "logprob": -0.3
+    },
+    {
+     "token": "name\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"Kopi",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"qt",
+     "logprob": -0.3
+    },
+    {
+     "token": "y\": \"1",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"pr",
+     "logprob": -0.3
+    },
+    {
+     "token": "ice\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"21.00",
+     "logprob": -0.3
+    },
+    {
+     "token": "0\"}, \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21",
+     "logprob": -0.05
+    },
+    {
+     "token": ".000",
+     "logprob": -0.06
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 89
+    },
+    "selected": [
+     "21",
+     ".000"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-7",
+   "desc": "price '-' cannot be parsed, counts as 0",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}, {\"name\": \"Air\", \"qty\": \"1\", \"price\": \"-\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}, ",
+     "logprob": -0.3
+    },
+    {
+     "token": "{\"name",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"Ai",
+     "logprob": -0.3
+    },
+    {
+     "token": "r\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"-\"}]",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"tot",
+     "logprob": -0.3
+    },
+    {
+     "token": "al\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 2,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 2,
+     "sum_items": 21000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-8",
+   "desc": "items [] → I = 0 (R3 ALERT)",
+   "text": "{\"items\": [], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": []",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"tot",
+     "logprob": -0.3
+    },
+    {
+     "token": "al\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 0,
+     "sum_items": 0
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 0,
+     "sum_items": 0,
+     "conf_pct": 90
+    },
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "TC-ANS-9",
+   "desc": "cut off at max_tokens (finish_reason length) → null",
+   "text": "{\"items\": [{\"name\": \"Na",
+   "finish_reason": "length",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.1
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": \"Na",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "TC-ANS-10",
+   "desc": "not JSON → null",
+   "text": "The total is 60.000",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "The to",
+     "logprob": -0.1
+    },
+    {
+     "token": "tal is",
+     "logprob": -0.1
+    },
+    {
+     "token": " 60.00",
+     "logprob": -0.1
+    },
+    {
+     "token": "0",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "TC-ANS-11",
+   "desc": "no total key → null",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}]}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.1
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.1
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.1
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.1
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.1
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.1
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.1
+    },
+    {
+     "token": "00\"}]}",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "TC-CONF-1",
+   "desc": "mock reply i2_s21000_t21000: 1 value token ln(0.905) ≈ -0.0998, other tokens 0.0",
+   "text": "{\"items\": [{\"name\": \"item 1\", \"qty\": \"1\", \"price\": \"10500\"}, {\"name\": \"item 2\", \"qty\": \"1\", \"price\": \"10500\"}], \"total\": \"21000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"items\": [{\"name\": \"item 1\", \"qty\": \"1\", \"price\": \"10500\"}, {\"name\": \"item 2\", \"qty\": \"1\", \"price\": \"10500\"}], \"total\": \"",
+     "logprob": 0.0
+    },
+    {
+     "token": "21000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": 0.0
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 2,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 2,
+     "sum_items": 21000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "21000"
+    ]
+   }
+  },
+  {
+   "id": "TC-CONF-2",
+   "desc": "logprob [0.0] → conf 1.0 → 100",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": 0.0
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 100
+    },
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "TC-CONF-3",
+   "desc": "[-0.031, -0.015] → 0.95504 → 95 · prefix and suffix tokens not counted",
+   "text": "{\"items\": [{\"name\": \"Nasi Goreng\", \"qty\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Es Teh\", \"qty\": \"1\", \"price\": \"25.000\"}], \"total\": \"60.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Nas",
+     "logprob": -0.3
+    },
+    {
+     "token": "i Gore",
+     "logprob": -0.3
+    },
+    {
+     "token": "ng\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "qty\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"1\", \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "price\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"35.",
+     "logprob": -0.3
+    },
+    {
+     "token": "000\"},",
+     "logprob": -0.3
+    },
+    {
+     "token": " {\"nam",
+     "logprob": -0.3
+    },
+    {
+     "token": "e\": \"E",
+     "logprob": -0.3
+    },
+    {
+     "token": "s Teh\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"qty",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"1\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"pri",
+     "logprob": -0.3
+    },
+    {
+     "token": "ce\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "25.000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "60",
+     "logprob": -0.031
+    },
+    {
+     "token": ".000",
+     "logprob": -0.015
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000
+    },
+    "answer": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000,
+     "conf_pct": 95
+    },
+    "selected": [
+     "60",
+     ".000"
+    ]
+   }
+  },
+  {
+   "id": "TC-CONF-4",
+   "desc": "[-0.05, -0.06] → 0.89583 → 89",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21",
+     "logprob": -0.05
+    },
+    {
+     "token": ".000",
+     "logprob": -0.06
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 89
+    },
+    "selected": [
+     "21",
+     ".000"
+    ]
+   }
+  },
+  {
+   "id": "TC-CONF-5",
+   "desc": "[-2.3] on the null token → 0.10026 → 10",
+   "text": "{\"items\": [], \"total\": null}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": []",
+     "logprob": -0.3
+    },
+    {
+     "token": ", \"tot",
+     "logprob": -0.3
+    },
+    {
+     "token": "al\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "null",
+     "logprob": -2.3
+    },
+    {
+     "token": "}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": null,
+     "n_items": 0,
+     "sum_items": 0
+    },
+    "answer": {
+     "total": null,
+     "n_items": 0,
+     "sum_items": 0,
+     "conf_pct": 10
+    },
+    "selected": [
+     "null"
+    ]
+   }
+  },
+  {
+   "id": "TC-CONF-6",
+   "desc": "reply has no logprobs (null) → cannot be parsed → null",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": null,
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "TC-CONF-6b",
+   "desc": "logprobs is an empty list → null",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "X-LENGTH-VALID",
+   "desc": "JSON is complete but finish_reason = length → still null",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "length",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-BROKEN-STOP",
+   "desc": "broken JSON with finish_reason stop → null",
+   "text": "{\"items\": [{\"name\": \"Na",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.1
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": \"Na",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "X-FENCE",
+   "desc": "reply wrapped in a ```json fence → fence stripped before parsing",
+   "text": "```json\n{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}\n```",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "```jso",
+     "logprob": -0.3
+    },
+    {
+     "token": "n\n{\"it",
+     "logprob": -0.3
+    },
+    {
+     "token": "ems\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "[{\"nam",
+     "logprob": -0.3
+    },
+    {
+     "token": "e\": \"K",
+     "logprob": -0.3
+    },
+    {
+     "token": "opi\", ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"qty\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"1\", ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"price",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"21",
+     "logprob": -0.3
+    },
+    {
+     "token": ".000\"}",
+     "logprob": -0.3
+    },
+    {
+     "token": "], \"to",
+     "logprob": -0.3
+    },
+    {
+     "token": "tal\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}\n```",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-STRADDLE",
+   "desc": "tokens that straddle the value edge (overlap) are counted",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"21",
+     "logprob": -0.02
+    },
+    {
+     "token": ".000\"}",
+     "logprob": -0.03
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 95
+    },
+    "selected": [
+     "\"21",
+     ".000\"}"
+    ]
+   }
+  },
+  {
+   "id": "X-EMPTY-TOTAL",
+   "desc": "total \"\" → null · uses the token that covers valStart (the closing quote token)",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": \"21.000\"}], \"total\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.2231
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": null,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": null,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 80
+    },
+    "selected": [
+     "\"}"
+    ]
+   }
+  },
+  {
+   "id": "X-NUMBER-TOTAL",
+   "desc": "total/price are JSON numbers → read from source text 21.000 → 21000 (not 21)",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"qty\": \"1\", \"price\": 21.000}], \"total\": 21.000}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"q",
+     "logprob": -0.3
+    },
+    {
+     "token": "ty\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " 21.00",
+     "logprob": -0.3
+    },
+    {
+     "token": "0}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "21",
+     "logprob": -0.01
+    },
+    {
+     "token": ".000",
+     "logprob": -0.01
+    },
+    {
+     "token": "}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 98
+    },
+    "selected": [
+     "21",
+     ".000"
+    ]
+   }
+  },
+  {
+   "id": "X-NESTED-TOTAL",
+   "desc": "an item also has a \"total\" key → uses the last one (top level)",
+   "text": "{\"items\": [{\"name\": \"Sub\", \"qty\": \"1\", \"price\": \"5.000\", \"total\": \"5.000\"}], \"total\": \"7.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Sub",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"qt",
+     "logprob": -0.3
+    },
+    {
+     "token": "y\": \"1",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"pr",
+     "logprob": -0.3
+    },
+    {
+     "token": "ice\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"5.000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\", \"to",
+     "logprob": -0.3
+    },
+    {
+     "token": "tal\": ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"5.000",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"}], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "7.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 7000,
+     "n_items": 1,
+     "sum_items": 5000
+    },
+    "answer": {
+     "total": 7000,
+     "n_items": 1,
+     "sum_items": 5000,
+     "conf_pct": 90
+    },
+    "selected": [
+     "7.000"
+    ]
+   }
+  },
+  {
+   "id": "X-WHITESPACE",
+   "desc": "BOM + leading/trailing whitespace are trimmed",
+   "text": "﻿  {\"items\": [], \"total\": \"1\"} \n",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "﻿  {\"i",
+     "logprob": -0.3
+    },
+    {
+     "token": "tems\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " [], \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "1",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"} \n",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 1,
+     "n_items": 0,
+     "sum_items": 0
+    },
+    "answer": {
+     "total": 1,
+     "n_items": 0,
+     "sum_items": 0,
+     "conf_pct": 90
+    },
+    "selected": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "X-NO-ITEMS",
+   "desc": "no items key → null",
+   "text": "{\"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-ITEMS-STRING",
+   "desc": "items is a string → null",
+   "text": "{\"items\": \"Kopi\", \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": \"K",
+     "logprob": -0.3
+    },
+    {
+     "token": "opi\", ",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"total",
+     "logprob": -0.3
+    },
+    {
+     "token": "\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-TOP-ARRAY",
+   "desc": "top level is an array → null",
+   "text": "[{\"total\": \"21.000\", \"items\": []}]",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "[{\"tot",
+     "logprob": -0.3
+    },
+    {
+     "token": "al\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": -0.0998
+    },
+    {
+     "token": "\", \"it",
+     "logprob": -0.4
+    },
+    {
+     "token": "ems\": ",
+     "logprob": -0.4
+    },
+    {
+     "token": "[]}]",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-NAN",
+   "desc": "NaN is not JSON → null in both languages",
+   "text": "{\"items\": [], \"total\": NaN}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.1
+    },
+    {
+     "token": "s\": []",
+     "logprob": -0.1
+    },
+    {
+     "token": ", \"tot",
+     "logprob": -0.1
+    },
+    {
+     "token": "al\": N",
+     "logprob": -0.1
+    },
+    {
+     "token": "aN}",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "X-ODD-TYPES",
+   "desc": "price/total as array → String(v) = join(',') · object → [object Object] = 0 · non-object item = 0",
+   "text": "{\"items\": [{\"name\": \"A\", \"price\": [\"1\", \"2\"]}, {\"name\": \"B\", \"price\": {\"v\": \"9\"}}, \"C\", null], \"total\": [\"2\", \"1\"]}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.1
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": \"A\",",
+     "logprob": -0.1
+    },
+    {
+     "token": " \"pric",
+     "logprob": -0.1
+    },
+    {
+     "token": "e\": [\"",
+     "logprob": -0.1
+    },
+    {
+     "token": "1\", \"2",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"]}, {",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": \"B\",",
+     "logprob": -0.1
+    },
+    {
+     "token": " \"pric",
+     "logprob": -0.1
+    },
+    {
+     "token": "e\": {\"",
+     "logprob": -0.1
+    },
+    {
+     "token": "v\": \"9",
+     "logprob": -0.1
+    },
+    {
+     "token": "\"}}, \"",
+     "logprob": -0.1
+    },
+    {
+     "token": "C\", nu",
+     "logprob": -0.1
+    },
+    {
+     "token": "ll], \"",
+     "logprob": -0.1
+    },
+    {
+     "token": "total\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ": [\"2\"",
+     "logprob": -0.1
+    },
+    {
+     "token": ", \"1\"]",
+     "logprob": -0.1
+    },
+    {
+     "token": "}",
+     "logprob": -0.1
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21,
+     "n_items": 4,
+     "sum_items": 12
+    },
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "X-POSITIVE-LP",
+   "desc": "sum of logprob > 0 → clamped to 100",
+   "text": "{\"items\": [{\"name\": \"Kopi\", \"price\": \"21.000\"}], \"total\": \"21.000\"}",
+   "finish_reason": "stop",
+   "logprobs": [
+    {
+     "token": "{\"item",
+     "logprob": -0.3
+    },
+    {
+     "token": "s\": [{",
+     "logprob": -0.3
+    },
+    {
+     "token": "\"name\"",
+     "logprob": -0.3
+    },
+    {
+     "token": ": \"Kop",
+     "logprob": -0.3
+    },
+    {
+     "token": "i\", \"p",
+     "logprob": -0.3
+    },
+    {
+     "token": "rice\":",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"21.0",
+     "logprob": -0.3
+    },
+    {
+     "token": "00\"}],",
+     "logprob": -0.3
+    },
+    {
+     "token": " \"tota",
+     "logprob": -0.3
+    },
+    {
+     "token": "l\": \"",
+     "logprob": -0.3
+    },
+    {
+     "token": "21.000",
+     "logprob": 0.5
+    },
+    {
+     "token": "\"}",
+     "logprob": -0.4
+    }
+   ],
+   "expected": {
+    "fields": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000
+    },
+    "answer": {
+     "total": 21000,
+     "n_items": 1,
+     "sum_items": 21000,
+     "conf_pct": 100
+    },
+    "selected": [
+     "21.000"
+    ]
+   }
+  },
+  {
+   "id": "X-TEXT-NULL",
+   "desc": "content null → null",
+   "text": null,
+   "finish_reason": "stop",
+   "logprobs": null,
+   "expected": {
+    "fields": null,
+    "answer": null,
+    "selected": null
+   }
+  },
+  {
+   "id": "X-DESIGN-5.3",
+   "desc": "the full response body from DESIGN 5.3 through parseCompletion → answer {60000, 2, 60000, 95}",
+   "body": {
+    "id": "chatcmpl-8f2c",
+    "model": "receiptrush",
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "{\"items\": [{\"name\": \"Nasi Goreng\", \"qty\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Es Teh\", \"qty\": \"1\", \"price\": \"25.000\"}], \"total\": \"60.000\"}"
+      },
+      "logprobs": {
+       "content": [
+        {
+         "token": "{\"",
+         "logprob": -0.0001
+        },
+        {
+         "token": "...",
+         "logprob": -0.02
+        },
+        {
+         "token": "\"total\": \"",
+         "logprob": -0.0003
+        },
+        {
+         "token": "60",
+         "logprob": -0.031
+        },
+        {
+         "token": ".000",
+         "logprob": -0.015
+        },
+        {
+         "token": "\"}",
+         "logprob": -0.0002
+        }
+       ]
+      }
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 1210,
+     "completion_tokens": 58,
+     "total_tokens": 1268
+    }
+   },
+   "expected": {
+    "fields": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000
+    },
+    "answer": {
+     "total": 60000,
+     "n_items": 2,
+     "sum_items": 60000,
+     "conf_pct": 95
+    },
+    "selected": [
+     "60",
+     ".000"
+    ],
+    "raw": {
+     "text": "{\"items\": [{\"name\": \"Nasi Goreng\", \"qty\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Es Teh\", \"qty\": \"1\", \"price\": \"25.000\"}], \"total\": \"60.000\"}",
+     "logprobs": [
+      {
+       "token": "60",
+       "logprob": -0.031
+      },
+      {
+       "token": ".000",
+       "logprob": -0.015
+      }
+     ],
+     "completion_tokens": 58
+    }
+   }
+  }
+ ]
+}

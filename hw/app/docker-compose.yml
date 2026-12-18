@@ -1,0 +1,89 @@
+name: receiptrush
+
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-receiptrush}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-receiptrush}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-change-me}
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - receiptrush_uploads:/data/uploads
+    ports:
+      - "127.0.0.1:3430:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-receiptrush}
+      POSTGRES_USER: ${POSTGRES_USER:-receiptrush}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./web/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./web/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-receiptrush} -d ${POSTGRES_DB:-receiptrush}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx/hw
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-change-me}
+    command:
+      - /bin/sh
+      - -c
+      - |
+        printf '"Bearer %s" 1;\n' "$$AI_API_KEY" > /etc/nginx/api_key.map
+        exec nginx -g 'daemon off;'
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_INSTANCE: mock-ai-0
+    expose:
+      - "8001"
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001"]
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_INSTANCE: mock-ai-1
+    expose:
+      - "8002"
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8002"]
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  receiptrush_uploads:

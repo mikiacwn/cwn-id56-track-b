@@ -22,3 +22,9 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+hw/app/logs/*.log
+.state.lock

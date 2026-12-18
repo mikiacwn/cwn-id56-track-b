@@ -1,0 +1,3 @@
+- 16:44 อ่าน DESIGN §4 §7, USER-STORIES, _lib ของ B08 แล้ว · เริ่มเขียนหน้า (layout, login, submit, results, report, telemetry, admin)
+- 16:47 เขียนครบ: layout, page, login, submit(+SubmitForm), results(+OverrideDialog), report(+ReportDateForm), telemetry, admin, _ui/*, globals.css · ต่อไป: build ในโฟลเดอร์ทดสอบชั่วคราว
+- 16:50 tsc + next build ผ่าน (สำเนาชั่วคราว) · smoke test กับ Postgres 16 จริง + Playwright ผ่านครบ · ลบโฟลเดอร์/คอนเทนเนอร์ชั่วคราวแล้ว · เสร็จ

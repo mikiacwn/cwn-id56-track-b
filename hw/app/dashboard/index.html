@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>ReceiptRush · Live Training Dashboard</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111110; --surface-1: #1a1a19; --grid: #2c2c2a; --axis: #4a4945;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+    --status-good: #0ca30c; --status-critical: #e66767; --track: #2c2c2a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--bg);
+    color: var(--text-primary); font: 13px/1.35 "Inter", "Segoe UI", system-ui, sans-serif; }
+  header { height: 40px; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    border-bottom: 1px solid var(--grid); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .kv { color: var(--text-secondary); font-size: 12px; }
+  header .kv b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+  header .clock { margin-left: auto; font: 600 18px/1 ui-monospace, "SF Mono", Menlo, monospace; }
+  #conn { font-size: 12px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px;
+    padding: 8px; height: 680px; }
+  section { background: var(--surface-1); border-radius: 8px; padding: 10px 12px; overflow: hidden;
+    display: flex; flex-direction: column; min-height: 0; }
+  section h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+    display: flex; justify-content: space-between; }
+  section h2 span { font-weight: 400; color: var(--text-muted); }
+  #vast { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #0d0d0c; border-radius: 4px; }
+  #vast img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #vast .none { color: var(--text-muted); }
+  .gpu { margin: 6px 0 10px; }
+  .gpu .title { display: flex; justify-content: space-between; color: var(--text-secondary); margin-bottom: 4px; }
+  .gpu .title b { color: var(--text-primary); }
+  .bar-row { display: grid; grid-template-columns: 54px 1fr 150px; align-items: center; gap: 8px; margin: 3px 0; }
+  .bar-row .lab { color: var(--text-muted); font-size: 12px; }
+  .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .track { height: 14px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); transition: width .4s; }
+  .fill.mem { background: var(--series-3); }
+  .charts { flex: 1; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; min-height: 0; }
+  .chart { position: relative; min-height: 0; display: flex; flex-direction: column; }
+  .chart .ct { font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--text-secondary); margin-bottom: 2px; }
+  .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 4px; }
+  .legend i.dot { width: 8px; height: 8px; border-radius: 50%; }
+  svg { flex: 1; width: 100%; min-height: 0; }
+  svg text { fill: var(--text-muted); font-size: 10px; }
+  svg .lbl { fill: var(--text-primary); font-size: 11px; }
+  .tip { position: absolute; pointer-events: none; background: #262624; border: 1px solid var(--axis);
+    border-radius: 4px; padding: 4px 6px; font-size: 11px; display: none; white-space: nowrap; }
+  .evalrow { margin: 4px 0 9px; }
+  .evalrow .top { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .evalrow .top b { font-variant-numeric: tabular-nums; }
+  .evalrow .sub { color: var(--text-secondary); font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--status-good); } .bad { color: var(--status-critical); }
+  .small { font-size: 12px; color: var(--text-secondary); }
+  table.mini { border-collapse: collapse; font-size: 12px; width: 100%; margin-top: 2px; }
+  table.mini td, table.mini th { padding: 1px 4px; text-align: right; font-variant-numeric: tabular-nums; }
+  table.mini th { color: var(--text-muted); font-weight: 400; }
+  table.mini td:first-child, table.mini th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ReceiptRush · Live Training</h1>
+  <span class="kv">tag <b id="tag">hw-56b-y7d6wx</b></span>
+  <span class="kv">phase <b id="phase">–</b></span>
+  <span class="kv">nonce <b id="nonce">–</b></span>
+  <span class="kv">evidence <b id="sha">–</b></span>
+  <span id="conn" class="small"></span>
+  <span class="clock" id="clock">--:--:-- UTC</span>
+</header>
+<main>
+  <section>
+    <h2>Vast.ai Instances <span id="vastAge"></span></h2>
+    <div id="vast"><img id="vastImg" alt="Vast.ai instances page (email, balance and API key blurred)"><span class="none" id="vastNone">waiting for capture.py…</span></div>
+  </section>
+  <section>
+    <h2>nvidia-smi <span>2 GPUs · refresh 2 s</span></h2>
+    <div id="gpus"></div>
+  </section>
+  <section>
+    <h2>Training <span id="trainInfo"></span></h2>
+    <div class="charts">
+      <div class="chart">
+        <div class="ct">Loss by step</div>
+        <div class="legend"><span><i style="background:var(--series-1)"></i>train loss</span><span><i class="dot" style="background:var(--series-2)"></i>val loss (per epoch)</span></div>
+        <svg id="lossSvg" role="img" aria-label="train and validation loss by step"></svg>
+        <div class="tip" id="lossTip"></div>
+      </div>
+      <div class="chart">
+        <div class="ct">val total_exact_pct (%)</div>
+        <svg id="metricSvg" role="img" aria-label="validation total exact percent per epoch"></svg>
+        <table class="mini" id="valTable"></table>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Eval progress <span>hidden set · ORDER · 4 in flight · via :8080</span></h2>
+    <div id="eval"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+function tickClock() {
+  const d = new Date();
+  $("clock").textContent = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+}
+setInterval(tickClock, 250); tickClock();
+
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceMax(v) { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+
+// one-axis line chart · series: [{pts:[[x,y]], color, line:bool, dots:bool, label}]
+function drawChart(svg, series, opt) {
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 400, H = svg.clientHeight || 200, m = {l: 38, r: 46, t: 8, b: 20};
+  const all = series.flatMap(s => s.pts);
+  if (!all.length) { el("text", {x: W / 2, y: H / 2, "text-anchor": "middle"}, svg).textContent = "no data yet"; return null; }
+  const xMax = Math.max(opt.xMin + 1, ...all.map(p => p[0]));
+  const yMax = opt.yMax ?? niceMax(Math.max(...all.map(p => p[1])));
+  const X = x => m.l + (x - opt.xMin) / (xMax - opt.xMin) * (W - m.l - m.r);
+  const Y = y => H - m.b - (y / yMax) * (H - m.t - m.b);
+  for (let i = 0; i <= 4; i++) {
+    const v = yMax * i / 4, y = Y(v);
+    el("line", {x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: i ? "var(--grid)" : "var(--axis)", "stroke-width": 1}, svg);
+    el("text", {x: m.l - 5, y: y + 3, "text-anchor": "end"}, svg).textContent = +v.toFixed(2);
+  }
+  el("text", {x: W - m.r, y: H - 5, "text-anchor": "end"}, svg).textContent = `${opt.xLabel} ${Math.round(xMax)}`;
+  el("text", {x: m.l, y: H - 5}, svg).textContent = opt.xMin;
+  for (const s of series) {
+    if (!s.pts.length) continue;
+    if (s.line && s.pts.length > 1)
+      el("polyline", {points: s.pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none",
+        stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+    if (s.dots) for (const p of s.pts)
+      el("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.5, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2}, svg);
+    const last = s.pts[s.pts.length - 1];   // selective direct label: last value only
+    el("text", {x: X(last[0]) + 7, y: Y(last[1]) + 4, class: "lbl"}, svg).textContent = (+last[1]).toFixed(opt.digits ?? 3);
+  }
+  return {X, Y, m, W, H, xMax};
+}
+
+let lossGeom = null, lossData = [];
+$("lossSvg").addEventListener("mousemove", ev => {
+  if (!lossGeom || !lossData.length) return;
+  const r = $("lossSvg").getBoundingClientRect(), x = ev.clientX - r.left;
+  let best = lossData[0];
+  for (const p of lossData) if (Math.abs(lossGeom.X(p.step) - x) < Math.abs(lossGeom.X(best.step) - x)) best = p;
+  const tip = $("lossTip");
+  tip.style.display = "block"; tip.style.left = Math.min(x + 10, r.width - 140) + "px"; tip.style.top = "40px";
+  tip.textContent = `step ${best.step} · epoch ${(+best.epoch).toFixed(2)} · train loss ${(+best.loss).toFixed(4)}`;
+});
+$("lossSvg").addEventListener("mouseleave", () => { $("lossTip").style.display = "none"; });
+
+function gpuHtml(g) {
+  const util = g.util ?? 0, mem = g.mem_total ? 100 * g.mem_used / g.mem_total : 0;
+  return `<div class="gpu"><div class="title"><span><b>GPU ${g.index}</b> · ${g.name}</span><span>${g.power ?? "–"} W · ${g.temp ?? "–"} °C</span></div>
+    <div class="bar-row"><span class="lab">util</span><div class="track"><div class="fill" style="width:${util}%"></div></div><span class="val">${util.toFixed(0)} %</span></div>
+    <div class="bar-row"><span class="lab">memory</span><div class="track"><div class="fill mem" style="width:${mem}%"></div></div><span class="val">${(g.mem_used/1024).toFixed(1)} / ${(g.mem_total/1024).toFixed(1)} GiB</span></div></div>`;
+}
+function ups(u) { const e = Object.entries(u || {}).sort(); return e.length ? e.map(([k, v]) => `${k} <b>${v}</b>`).join(" · ") : "no answers yet"; }
+function evalRow(name, f, total) {
+  if (!f || !f.exists) return `<div class="evalrow"><div class="top"><span>${name}</span><span class="small">not started</span></div><div class="track"><div class="fill" style="width:0"></div></div></div>`;
+  const pct = Math.min(100, 100 * f.done / total);
+  return `<div class="evalrow"><div class="top"><span>${name}</span><span><b>${f.done} / ${total}</b> · errors <b class="${f.errors ? "bad" : "ok"}">${f.errors}</b> ${f.errors ? "⚠" : "✓"}</span></div>
+    <div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="sub">per upstream: ${ups(f.upstreams)}</div></div>`;
+}
+
+function render(s) {
+  $("tag").textContent = s.tag || "–"; $("phase").textContent = s.phase || "–";
+  $("nonce").textContent = s.nonce || "–"; $("sha").textContent = s.evidence_sha || "–";
+  $("gpus").innerHTML = (s.gpus || []).map(gpuHtml).join("") || `<p class="small">nvidia-smi not available</p>`;
+  const tr = s.train || [], va = s.val || [];
+  lossData = tr;
+  const lastT = tr[tr.length - 1];
+  $("trainInfo").textContent = lastT ? `step ${lastT.step} · epoch ${(+lastT.epoch).toFixed(2)} · train-log.csv / val-log.csv` : "waiting for train-log.csv";
+  lossGeom = drawChart($("lossSvg"), [
+    {pts: tr.map(r => [r.step, r.loss]), color: "var(--series-1)", line: true},
+    {pts: va.filter(r => r.val_loss != null).map(r => [r.step, r.val_loss]), color: "var(--series-2)", line: true, dots: true},
+  ], {xMin: 0, xLabel: "step"});
+  drawChart($("metricSvg"), [{pts: va.filter(r => r.val_metric != null).map(r => [r.epoch, r.val_metric]),
+    color: "var(--series-3)", line: true, dots: true}], {xMin: 0, yMax: 100, xLabel: "epoch", digits: 1});
+  $("valTable").innerHTML = va.length ? `<tr><th>epoch</th><th>val_loss</th><th>total_exact %</th></tr>` +
+    va.map(r => `<tr><td>${r.epoch}</td><td>${r.val_loss?.toFixed(4) ?? "–"}</td><td>${r.val_metric?.toFixed(1) ?? "–"}</td></tr>`).join("") : "";
+  const e = s.eval || {files: {}}, f = e.files || {}, total = e.total || 100;
+  let html = evalRow("baseline_predictions.jsonl", f.baseline, total) + evalRow("predictions.jsonl (trained)", f.trained, total);
+  html += `<div class="small" style="margin-top:4px">validation (val_predictions.jsonl): baseline ${f.val_baseline?.done ?? 0}/100 · err ${f.val_baseline?.errors ?? 0} &nbsp;·&nbsp; trained ${f.val_trained?.done ?? 0}/100 · err ${f.val_trained?.errors ?? 0}</div>`;
+  const sv = s.serving || {};
+  if (Object.keys(sv).length) html += `<div class="small" style="margin-top:6px">serving capacity: c1 ${sv.c1 ?? "–"} · c2 ${sv.c2 ?? "–"} · c3 ${sv.c3 ?? "–"}${sv.failover_pass != null ? " · failover " + (sv.failover_pass ? "PASS" : "FAIL") : ""}</div>`;
+  $("eval").innerHTML = html;
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"});
+    const s = await r.json();
+    if (!r.ok) throw new Error(s.error || r.status);
+    render(s);
+    $("conn").textContent = ""; $("conn").className = "small";
+  } catch (err) {
+    $("conn").textContent = "⚠ remote agent unreachable"; $("conn").className = "small bad";
+  }
+}
+let vastStamp = 0;
+function refreshVast() {
+  const img = $("vastImg");
+  const probe = new Image();
+  probe.onload = () => { img.src = probe.src; img.style.display = ""; $("vastNone").style.display = "none"; vastStamp = Date.now(); };
+  probe.onerror = () => { if (!vastStamp) { img.style.display = "none"; $("vastNone").style.display = ""; } };
+  probe.src = "/vast.jpg?t=" + Date.now();
+}
+setInterval(() => { $("vastAge").textContent = vastStamp ? `capture ${Math.round((Date.now() - vastStamp) / 1000)} s ago` : ""; }, 1000);
+poll(); refreshVast();
+setInterval(poll, 2000);
+setInterval(refreshVast, 5000);
+window.dashboardReady = () => document.readyState === "complete";
+</script>
+</body>
+</html>
