@@ -1,0 +1,24 @@
+# ความลับ: ห้าม commit (หัก 10 คะแนน)
+.env
+.env.*
+!.env.example
+*storage*state*.json
+*.storage.json
+github_pat_*
+
+# ชุดวัดผลลับ: commit ได้เฉพาะ hw/results/quality/manifest.csv
+hidden_eval/
+
+# weights อยู่ใน Release hw-final ไม่อยู่ใน git
+*.pt
+*.safetensors
+adapter.tar.gz
+hw/results/train/weights/
+
+# ของที่สร้างขึ้นเอง
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
