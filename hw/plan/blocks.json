@@ -1,0 +1,196 @@
+{
+  "goal": "สร้างระบบ ReceiptRush (โจทย์ 8 · แทร็ก B · ผู้สอบ 56 · ป้ายเครื่อง hw-56b-y7d6wx · SEED 2029947805) ครบทั้งเว็บ Next.js + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (NGINX least_conn :8080 → mock-ai-0/mock-ai-1 แบบ OpenAI chat completions) ที่พอร์ต 3430 ตาม /workspace/hw56b/docs/DESIGN.md และชุด AI: เทรน Qwen3-VL-2B-Instruct + LoRA อ่านใบเสร็จ CORD-v2 เป็น JSON, vLLM 1 replica ต่อ GPU (8001 · 8002) + NGINX c1/c2/c3 (proxy_buffering off), สคริปต์วัดชุดลับ/Loadgen แบบ stream/Failover และ Live Training Dashboard",
+  "name": "receiptrush",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ Docker Compose, .env.example และ Next.js scaffold",
+      "size": "S",
+      "depends_on": [],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker-compose.yml มี 5 service (web พอร์ต 127.0.0.1:3430, db, nginx, mock-ai-0, mock-ai-1) · .env.example มี AI_MODE=mock ENABLE_TEST_API=1 TEST_KEY=hw-test-key BUG_MODE=0 MOCK_DELAY_MS=200 STUDENT_TAG=hw-56b-y7d6wx · มี web/package.json (build, start, test ด้วย vitest) web/Dockerfile web/tsconfig.json web/next.config.mjs",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 1, 7 (ส่วนที่ 1) และ 8 กับ /workspace/hw56b/docs/HOMEWORK-README.md หัวข้อ 'ระบบที่ต้องสร้าง' · รันด้วย cp .env.example .env && docker compose up -d --build ได้ทันที · mount ./logs ให้ nginx เขียน nginx_access.log · Next.js 15 + TypeScript · ห้ามใส่ key หรือรหัสผ่านจริง",
+      "timeout": 900
+    },
+    {
+      "id": "B02",
+      "title": "โลโก้ ReceiptRush (PNG)",
+      "size": "S",
+      "depends_on": [],
+      "skill": "image",
+      "difficulty": 1,
+      "output": "web/public/logo.png",
+      "done": "ไฟล์ PNG โลโก้ ReceiptRush รูปใบเสร็จม้วนกับลูกศรความเร็ว โทนเขียวมรกตและขาว เรียบ สะอาด ใช้บนแถบนำทางได้",
+      "detail": "โลโก้สี่เหลี่ยมจัตุรัสสไตล์ flat icon สำหรับเว็บ ReceiptRush ระบบเบิกค่าใช้จ่ายจากภาพใบเสร็จ ไม่มีตัวอักษร พื้นหลังเรียบ",
+      "timeout": 900
+    },
+    {
+      "id": "B03",
+      "title": "PostgreSQL schema, migration และ seed บัญชีทดสอบ",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/db/schema.sql",
+      "done": "web/db/schema.sql สร้างตารางตาม ER ใน DESIGN.md หัวข้อ 2 ยอดเงินเป็น BIGINT/numeric ไม่ใช้ float · web/db/seed.sql สร้างบัญชีทดสอบทุกบัญชีในส่วนที่ 2 รหัสผ่าน Hw-test-pass เก็บเป็น hash · docker-compose โหลดทั้ง 2 ไฟล์ตอน db เริ่ม",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 2, 6 และ 7 (ส่วนที่ 2) · มีคอลัมน์ next_seq, consecutive_urgent, lease_until ตาม DESIGN",
+      "timeout": 1800
+    },
+    {
+      "id": "B04",
+      "title": "แปลงคำตอบโมเดล (answer.ts + answer.py) และ conf_pct",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "review",
+      "worker": "yolo",
+      "difficulty": 3,
+      "output": "web/lib/answer.ts",
+      "done": "web/lib/answer.ts และ ai/eval/answer.py แปลง raw.text เป็น answer {total, n_items, sum_items, conf_pct} ตาม DESIGN.md หัวข้อ 4.1 และ 5.4 ให้ผลตรงกันทุกกรณี · JSON เสีย หรือถูกตัดที่ max_tokens → null · มี web/lib/answer.test.ts และ ai/eval/test_answer.py ใช้ชุดข้อมูลเดียวกันจาก TEST-DATA.md ข้อ 3 และผ่านทั้งคู่",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 4.1, 5.3, 5.4 · TEST-DATA.md ข้อ 3 · PROBLEM.md หัวข้อ 2 (วิธีแปลงยอดเงิน) และ 4 · ผู้ตรวจต้องรันทั้ง vitest และ pytest เองและเทียบผลทีละกรณี",
+      "timeout": 1800
+    },
+    {
+      "id": "B05",
+      "title": "กติกา R1–R4 · G7–G10 · BUG_MODE และ unit test",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "review",
+      "worker": "yolo",
+      "difficulty": 3,
+      "output": "web/lib/rules.ts",
+      "done": "web/lib/rules.ts มี evaluateStatus (R1–R4 + G7) ตรงกับ DESIGN.md หัวข้อ 4.2 คำนวณด้วยจำนวนเต็ม (R2: |S−T|×100 > T) · G8 G9 (ปัดครึ่งขึ้นด้วยจำนวนเต็ม) G10 (< 80.0 แดง) · BUG_MODE=1 เปิดบั๊กตาม /workspace/hw56b/docs/BUGS-SECRET.md ครบ 3 ข้อ · web/lib/rules.test.ts ครอบคลุม TC ทุกข้อใน TEST-DATA.md หมวด R1–R4 PRI MOCK G8 G9 G10 และผ่านทั้งหมดเมื่อ BUG_MODE=0",
+      "detail": "อ่าน /workspace/hw56b/docs/REQUIREMENTS.md (BR) · TEST-DATA.md · BUGS-SECRET.md · PROBLEM.md หัวข้อ 5 · ค่าขอบต้องตรงตารางค่าขอบของโจทย์ทุกจุด · BUG_MODE อ่านจาก process.env ตอนเรียกฟังก์ชัน · ผู้ตรวจต้องรัน unit test เองและเทียบค่าขอบกับ PROBLEM.md",
+      "timeout": 1800
+    },
+    {
+      "id": "B06",
+      "title": "mock-ai (OpenAI chat completions จากชื่อไฟล์) และ NGINX โหมดจำลอง",
+      "size": "S",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "nginx/nginx.conf",
+      "done": "nginx/nginx.conf ฟัง :8080 upstream least_conn → mock-ai-0:8000 mock-ai-1:8000 · proxy_buffering off · client_max_body_size 32m · log_format ลงท้าย hw-56b-y7d6wx · ส่ง X-Upstream กลับ · mock-ai/server.py ตอบ POST /v1/chat/completions (stream และไม่ stream · logprobs) จากชื่อไฟล์ i<I>_s<S>_t<T> (t0 = null · ชื่ออื่น = i2_s21000_t21000 · fail2 ตาม X-Attempt · หน่วง MOCK_DELAY_MS) · mock-ai/Dockerfile build ได้",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 5 และ 7 (ส่วนที่ 3) กับ PROBLEM.md หัวข้อ 'รูปแบบจำลอง' · รูปแบบ log ต้องตรง HOMEWORK-README.md หัวข้อ NGINX log format ทุกตัวอักษร · ชื่อไฟล์ส่งมาทาง header X-Item-Filename ตาม DESIGN",
+      "timeout": 900
+    },
+    {
+      "id": "B07",
+      "title": "Outbox Dispatcher (G3 ชุดด่วน · G4 4:1 · G5 ลองซ้ำ 3 ครั้ง · G6 เพดาน 200) และ telemetry",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/lib/dispatcher.ts",
+      "done": "web/lib/dispatcher.ts หยิบงานจาก outbox ด้วย FOR UPDATE SKIP LOCKED · ลำดับด่วน:ปกติ 4:1 และกำหนด data-seq ครั้งแรกที่หยิบ · เรียก /v1/chat/completions (stream: false · logprobs) ผ่าน NGINX ลองซ้ำ ≤ 3 ครั้งพร้อม X-Attempt แล้วเป็น ERROR · ใช้ answer.ts แปลงคำตอบและ rules.ts ให้สถานะ · 429 + Retry-After ตาม DESIGN 6.2 · บันทึก X-Upstream ให้ telemetry · มี unit test ของลำดับ 4:1 และ Retry-After ที่ผ่าน",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 3, 4, 5.2, 6 ทั้งหมด และ REQUIREMENTS.md BR-G3 ถึง BR-G6 · Dispatcher เริ่มในโปรเซสของ web และกู้งานค้างด้วย lease_until · รีเซ็ตแล้ว next_seq = 1",
+      "timeout": 2700
+    },
+    {
+      "id": "B08",
+      "title": "API routes ทั้งหมด (login · batches · results · override · report · telemetry · test API · health)",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/api/batches/route.ts",
+      "done": "มี route ครบตาม DESIGN.md หัวข้อ 7 และ HOMEWORK-README.md หัวข้อเว็บ: auth (cookie session · RBAC staff/reviewer/admin) · POST /api/batches (JPG/PNG ≤ 5MB · ชุดด่วน G3) · results · override (G8) · report (G9/G10 · Asia/Bangkok) · telemetry · /api/test/* ใช้ได้เมื่อ ENABLE_TEST_API=1 และ X-Test-Key ตรง TEST_KEY · npx tsc --noEmit ผ่าน",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 7 ทุกส่วน · REQUIREMENTS.md FR ทั้งหมด · HOMEWORK-README.md หัวข้อ 'เว็บ' และ 'API ทดสอบ' · ห้ามแก้ web/lib/rules.ts web/lib/answer.ts web/lib/dispatcher.ts (เรียกใช้อย่างเดียว ถ้ายังไม่มี dispatcher ให้ import ตามชื่อฟังก์ชันใน DESIGN)",
+      "timeout": 2700
+    },
+    {
+      "id": "B09",
+      "title": "หน้าเว็บทุกหน้า พร้อม data-testid · data-* และ build-stamp",
+      "size": "L",
+      "depends_on": [
+        "B02",
+        "B08"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/results/page.tsx",
+      "done": "มีหน้า login · submit · results · report · telemetry · admin ใช้ data-testid และ data-* ครบทุกตัวในรายการของ DESIGN.md หัวข้อ 7 ส่วนที่ 4 (รวม data-conf-pct) · ทุกหน้ามี build-stamp แสดง STUDENT_TAG · โลโก้จาก web/public/logo.png · npm run build ผ่าน",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 4 และ 7 · USER-STORIES.md (staff1/staff2 · reviewer1 · admin1) · ใช้ route จาก B08 อย่างเดียว ห้ามแก้ไฟล์ใต้ web/app/api · ข้อความหน้าเว็บเป็นภาษาไทย",
+      "timeout": 2700
+    },
+    {
+      "id": "B10",
+      "title": "เตรียมข้อมูล CORD-v2 และสคริปต์เทรน Qwen3-VL-2B + LoRA + prompt.md + วัด validation",
+      "size": "L",
+      "depends_on": [
+        "B04"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/train/train_lora.py",
+      "done": "ai/train/prepare_data.py ใช้ CORD-v2 train 800 / validation 100 เท่านั้น (ห้ามแตะ split test) สร้างเป้าหมาย JSON ตาม DESIGN หัวข้อ 8 · ai/train/train_lora.py เทรน Qwen3-VL-2B-Instruct + LoRA seed 2029947805 หยุดเองไม่เกิน 60 นาที บันทึก adapter · ai/train/prompt.md (system prompt ชุดเดียวใช้ทั้ง baseline/trained/benchmark) · เขียน results/train/train-config.json ตามฟิลด์ในโจทย์ · ai/eval/eval_val.py คิด total_exact_pct ด้วย answer.py · python -m py_compile ผ่านทุกไฟล์ และ --dry-run บน CPU ไม่ error ก่อนโหลดโมเดล",
+      "detail": "อ่าน PROBLEM.md หัวข้อ 2, 4, 6 และ 10 · HOMEWORK-README.md หัวข้อ train-config.json · ใช้ ai/eval/answer.py จาก B04 · max_tokens 512 · รันบน GPU เช่าจริงทีหลัง (2× GPU · DDP ได้) · ห้ามโหลด split test เด็ดขาด",
+      "timeout": 2700
+    },
+    {
+      "id": "B11",
+      "title": "GPU Serving: vLLM 1 replica ต่อ GPU (8001 · 8002) + NGINX c1/c2/c3 + สคริปต์เปิดบริการ",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/serve/start_c3.sh",
+      "done": "ai/serve/start_c1.sh start_c2.sh start_c3.sh เปิด vLLM ตาม DESIGN.md หัวข้อ 5.6 (enable-lora · module ชื่อ receiptrush · max-model-len พอสำหรับ max_tokens 512) · nginx/gpu/nginx.conf nginx_c1.conf nginx_c2.conf least_conn proxy_buffering off log_format ลงท้าย hw-56b-y7d6wx · ai/serve/install_nginx.sh · bash -n ผ่านทุกไฟล์",
+      "detail": "อ่าน /workspace/hw56b/docs/DESIGN.md หัวข้อ 5.5 และ 5.6 · HOMEWORK-README.md หัวข้อ Serving และ NGINX log format · ใช้ CUDA_VISIBLE_DEVICES แยก GPU · ห้ามแก้ nginx/nginx.conf (ของ B06)",
+      "timeout": 1800
+    },
+    {
+      "id": "B12",
+      "title": "สคริปต์วัดชุดลับ · Loadgen แบบ stream · Failover และ Live Training Dashboard",
+      "size": "M",
+      "depends_on": [
+        "B10",
+        "B11"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ai/eval/eval_hidden.py อ่านภาพตาม ORDER ส่ง 4 คำขอพร้อมกันผ่าน :8080 ทั้ง baseline และ trained เขียน predictions ตาม schema ของ HOMEWORK-README.md · ai/loadgen/loadgen.py closed-loop stream ขั้น 1…512 warm-up 10 วินาที วัด 60 วินาที รายงาน p95 ttft_ms และ p5 speed_tps ตามสูตรในโจทย์ · ai/loadgen/failover.py · dashboard/ หน้า 1280×720 + สคริปต์ Playwright จับภาพทุก 20 วินาที · py_compile ผ่าน",
+      "detail": "อ่าน HOMEWORK-README.md หัวข้อ predictions schema, Serving benchmark, failover, dashboard และ PROBLEM.md หัวข้อ 8 · ใช้ prompt.md และ answer.py ชุดเดียวกับการเทรน · ห้ามแก้ไฟล์ของบล็อกอื่น",
+      "timeout": 1800
+    },
+    {
+      "id": "B13",
+      "title": "รวมระบบ ตรวจ build และ unit test ทั้งหมด เขียน TEST.md",
+      "size": "M",
+      "depends_on": [
+        "B07",
+        "B09",
+        "B12"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "TEST.md",
+      "done": "cd web && npm install && npx tsc --noEmit && npx vitest run && npm run build ผ่าน · python -m py_compile ผ่านทุกไฟล์ใต้ ai/ และ mock-ai/ · pytest ai/eval/test_answer.py ผ่าน · TEST.md บอกคำสั่งที่รันและผลจริง รายการที่แก้ และสิ่งที่ยังไม่ได้ทดสอบ",
+      "detail": "บล็อกรวม (exclusive) แก้ไฟล์ของทุกบล็อกได้เพื่อให้ build ผ่าน · ห้ามเปลี่ยนค่าขอบของกติกาใน web/lib/rules.ts · ถ้ารัน docker compose ได้ในเครื่องนี้ให้ลอง smoke test ด้วย ถ้าไม่ได้ให้เขียนไว้ใน TEST.md",
+      "timeout": 1800,
+      "exclusive": true
+    }
+  ]
+}
