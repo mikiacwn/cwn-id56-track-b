@@ -22,3 +22,53 @@
 5. ตรวจซ้ำด้วยสคริปต์: สถานะของทุกชื่อไฟล์ค่าขอบ · ผลของบั๊ก · ค่าขอบ G9/G10 · ความยาวเหตุผล G8 · `Retry-After` · บทพูดที่ยกมาอยู่ในบรรทัดที่อ้างจริง · Mermaid parse ผ่าน
 
 คำตอบของ AI: [`results/answers/A-phase.md`](results/answers/A-phase.md)
+
+## ระยะ B · วางแผนและสร้างด้วยทีม agent (B1–B5)
+
+- **วันที่:** 2026-12-18 (14:03–17:03 น. เวลาไทย) · **เครื่องมือ:** Claude Code (Claude Opus 5.5) บัญชีหลักเป็นผู้ประสานงาน · ทีม `agent-team` 2 บัญชี: `yolo1` (Claude) ทำบล็อกงานหลัก · `cyolo1` (Codex) ทำบล็อกตั้งค่า/รูปภาพ และตรวจไขว้บล็อก B04 · B05
+- **ข้อมูลที่ให้ AI อ่าน:** เอกสารระยะ A ใน `docs/` (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) · README หัวข้อระยะ B และโครง repository · โค้ดอ้างอิง LAB 2 (Qwen3-VL LoRA) และ LAB 3 (vLLM + NGINX) · run ก่อนหน้าของแทร็ก A เพื่อใช้รูปแบบแผนเดียวกัน
+- **พรอมต์ของแต่ละบล็อกที่ส่งให้ทีม** เก็บครบใน `agent-team/` (`graph.json` · `ledger.jsonl` · `msgs/`) ของ run `receiptrush-20261218-162617`
+
+### พรอมต์ที่ใช้
+
+```text
+ระหว่างรอ เริ่มแผนระยะ B ของแทร็ก B เลย
+```
+
+```text
+ระหว่างรอ แก้ B02 ของแทร็ก B ด้วยเลย
+```
+
+```text
+ระหว่างรอ เริ่มรันทีมแทร็ก B เลย
+```
+
+1. B1–B2 · แตกงานเป็น 13 บล็อก (`plan/blocks.json`: id · title · size · depends_on · skill · output · done) · วาด DAG และ Gantt แผน · ระบุบล็อกเสี่ยงที่สุด (B04 แปลงคำตอบโมเดล · อันดับรอง B07 Dispatcher) และ What-if (`yolo1` โควตาเหลือ 3%) → `plan/PLAN.md` (commit a1ac7f3)
+2. แก้ B02 (โลโก้): เพิ่มทางสำรองวาดด้วย Python เมื่อไม่มีเครื่องมือสร้างภาพ และเกณฑ์ตรวจไฟล์ PNG (commit 891d03a)
+3. B3–B4 · รันทีม: บล็อกขนานตาม DAG · B04 (`answer.ts`) และ B05 (`rules.ts`) ให้ `cyolo1` ตรวจไขว้ก่อนปิดบล็อก · ทุกบล็อกต้องมีไฟล์ผลตาม `output` จึงนับว่าเสร็จ → เสร็จ 13/13
+4. B5 · `plan/REPORT.md`: ตารางแผนเทียบจริง (นาที · tokens จาก ledger ตรงกับผลรวม) · Gantt จริง · บันทึกทีม `agent-team/board.md` · `state.json` · `ledger.jsonl` (commit 91c6561) · ต่อด้วยแก้ build-stamp ให้อ่านรหัส commit จาก `.git` ที่ mount เข้า container (commit f98314f)
+
+คำตอบของ AI: [`results/answers/B-phase.md`](results/answers/B-phase.md)
+
+## ระยะ D · ทดสอบเว็บโหมดจำลอง (D1–D5)
+
+- **วันที่:** 2026-12-18 18:17 น. – 2026-12-19 13:26 น. (เวลาไทย) · **เครื่องมือ:** Claude Code (Claude Opus 5.5) บัญชีหลัก + subagent 2 ตัว (เขียนและรันชุดทดสอบ D2/D4 · สำรวจเว็บตาม Charter D1) · Codex บัญชี `cyolo1` ตรวจแผนทดสอบไขว้ (D3 ผ่าน `agent-team/d3-review/`)
+- **ข้อมูลที่ให้ AI อ่าน:** `docs/` ทั้งหมด · README หัวข้อระยะ D · V1–V17 ของผู้สอน · Test Case ขั้นต่ำ 18 ข้อของไฟล์โจทย์หัวข้อ 9 · เว็บโหมดจำลองที่ `http://127.0.0.1:3430`
+
+### พรอมต์ที่ใช้
+
+```text
+ทำระยะ D แทร็ก B
+```
+
+```text
+แก้ 3 จุดเลย
+```
+
+1. D2 · `test/TEST-PLAN.md` 83 Test Case (ครบ 18 ข้อขั้นต่ำ · G1–G12 ที่ค่าขอบ · V1–V17) พร้อม Traceability FR/BR → TC และ Exit Criteria E1–E8 · D4 · Playwright 1 test ต่อ 1 TC (`test/e2e/`) + GIF ทุกข้อ (`e2e/scripts/to-gif.sh`)
+2. D3 · ให้ Codex `cyolo1` ตรวจแผนไขว้ → `test/PLAN-REVIEW.md` ข้อค้นพบ F-1 … F-n พร้อมผลการแก้ (commit 90e1b68)
+3. D5 · Bug Hunt `BUG_MODE=1`: ชุดทดสอบจับบั๊กที่ฝังได้ 3 จาก 3 (TC-R1-2 · TC-R2-2/5 · TC-G3-2) → `test/BUG-HUNT.md` (commit c3162b7)
+4. D1 · สำรวจเว็บตาม Charter 5 ใบ (`test/CHARTERS.md` → `test/EXPLORATION.md`): 18 ข้อค้นพบ · ยืนยัน F-2/F-3/F-4 ของ Codex ว่าเว็บทำถูก แล้วเสนอ TC-EXP-1 … 6 (commit 20ed42a)
+5. "แก้ 3 จุดเลย" = แก้ข้อค้นพบของ D1 ที่เลือก: กันกดส่งซ้ำ (EXP-01) · mock รับข้อความต่อท้ายชื่อไฟล์แบบใดก็ได้ (EXP-06) · ข้อความผิดพลาดภาษาไทยแทนข้อความดิบ (EXP-10/16) → รันรอบ 5 ผ่าน 83/83 (commit 7fa4832) · `test/TEST-REPORT.md`
+
+คำตอบของ AI: [`results/answers/D-phase.md`](results/answers/D-phase.md)

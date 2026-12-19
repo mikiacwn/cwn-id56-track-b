@@ -28,3 +28,6 @@ test-results/
 playwright-report/
 hw/app/logs/*.log
 .state.lock
+
+# ร่างรายงานจาก tools/make_reports.py · make_e2e_md.py (ย้ายไป results/ หลังเขียนส่วน ✍ แล้ว)
+hw/drafts/

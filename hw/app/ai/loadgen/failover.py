@@ -285,7 +285,7 @@ def parse_args(argv=None):
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.pid_file is None:
-        log_dir = Path(os.environ.get("LOG_DIR") or lg.common.hw_dir() / "results" / "serving")
+        log_dir = Path(os.environ.get("LOG_DIR") or lg.common.hw_dir() / "logs")   # same default as ai/serve/_common.sh
         a.pid_file = log_dir / f"vllm_{a.port}.pid"
     return a
 

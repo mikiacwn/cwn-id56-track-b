@@ -11,10 +11,14 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-receiptrush}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-receiptrush}
       AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
       AI_API_KEY: ${AI_API_KEY:-change-me}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
       UPLOAD_DIR: /data/uploads
     volumes:
       - receiptrush_uploads:/data/uploads
       - ../../.git:/repo-git:ro
+      - ./ai/train/prompt.md:/app/ai-prompt.md:ro   # โหมด GPU: AI_PROMPT_FILE=/app/ai-prompt.md (prompt เดียวกับตอนเทรน)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"          # โหมด GPU: SSH tunnel บนเครื่องเรา → AI_BASE_URL=http://host.docker.internal:18080
     ports:
       - "127.0.0.1:3430:3000"
     depends_on:

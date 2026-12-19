@@ -7,6 +7,18 @@
   * after every epoch: val_loss (teacher forcing) and val_metric = total_exact_pct on validation (greedy,
     max_new_tokens 512, answer parsed with ai/eval/answer.py) -> val-log.csv · adapter saved to weights/epoch-N
   * selected_checkpoint = the epoch with the best val_metric (tie -> lower val_loss) · validation only, never test
+  * ETA guard (M4c needs train/val loss of >= 2 epochs): after --eta-probe-steps optimizer steps of epoch 1 the
+    script prints the time at which epoch 1 (+ its validation) will end · WARNING when that is later than half of
+    --max-minutes (then epoch 2 cannot finish) · --eta-abort stops the run at once (exit 3) so it can be restarted
+    with a smaller --image-size and a --max-minutes reduced by the minutes already used in the train phase
+
+Time estimate for the defaults (3 epochs · 2 x RTX 4090 DDP · batch 4/GPU · image_size 1024 · rank 16)
+  LAB 2 (same model, same data, 1 x RTX 4090, long side 1280, batch 1, grad ckpt): 800 x 2 epochs in 9.2 min
+  = 0.345 s/sample. 1024 px has ~(1024/1280)^2 = 0.64x the image tokens; 2 GPUs split each epoch (400 each).
+    train  : 400 x 0.345 x 0.64 x 1.3 (padding + DDP) ~ 1.9 min / epoch
+    val    : val_loss 100 + greedy generation 50/GPU (batch 8, <= 512 tokens) ~ 1.5-2.5 min / epoch
+    total  : model load ~1.5 min + 3 x ~4.5 min ~ 15 min << 55 min (2 epochs fit even if 3x slower than this)
+  `--dry-run` prints the same estimate for the arguments given.
   * the trained text = chat template (system + image + user text from prompt.md, add_generation_prompt)
     + target JSON + <|im_end|>; loss only on the target tokens
 
@@ -58,7 +70,7 @@ def parse_args(argv=None):
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--per-device-batch-size", type=int, default=4)
     ap.add_argument("--grad-accum", type=int, default=1)
-    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--lr", type=float, default=2e-4, help="LAB 2 used 2e-4 (rank 8, batch 4 x 2 epochs)")
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
     ap.add_argument("--weight-decay", type=float, default=0.0)
     ap.add_argument("--lora-rank", type=int, default=16, help="vLLM --max-lora-rank (LORA_RANK) must be >= this")
@@ -70,6 +82,12 @@ def parse_args(argv=None):
     ap.add_argument("--reserve-minutes", type=float, default=8.0,
                     help="time kept for the last validation + saving until the first validation is measured")
     ap.add_argument("--gen-batch-size", type=int, default=8)
+    ap.add_argument("--eta-probe-steps", type=int, default=5,
+                    help="optimizer steps (after step 1) used to estimate the end of epoch 1")
+    ap.add_argument("--val-estimate-minutes", type=float, default=2.5,
+                    help="validation time assumed by the ETA guard before the first validation is measured")
+    ap.add_argument("--eta-abort", action="store_true",
+                    help="exit 3 when epoch 1 (+ validation) would end after half of --max-minutes")
     ap.add_argument("--num-workers", type=int, default=2)
     ap.add_argument("--attn", default="sdpa", help="sdpa | flash_attention_2 | eager")
     ap.add_argument("--no-gradient-checkpointing", action="store_true")
@@ -134,6 +152,30 @@ def check_args(args, gpus: int) -> None:
         raise SystemExit("--lr out of range")
 
 
+# ======================================================================== time estimate
+LAB2_S_PER_SAMPLE = 0.345      # LAB 2: 800 x 2 epochs in 9.2 min on 1 x RTX 4090 at long side 1280, batch 1
+LAB2_IMAGE_SIDE = 1280
+OVERHEAD = 1.3                 # padding inside a batch of 4 + DDP all-reduce
+
+
+def time_estimate(args, gpus: int) -> dict:
+    per_gpu = math.ceil(common.SPLITS["train"] / gpus)
+    train_min = per_gpu * LAB2_S_PER_SAMPLE * (args.image_size / LAB2_IMAGE_SIDE) ** 2 * OVERHEAD / 60
+    val_min = args.val_estimate_minutes
+    load_min = 1.5
+    epoch_min = train_min + val_min
+    return {"train_min_per_epoch": train_min, "val_min_per_epoch": val_min, "load_min": load_min,
+            "epoch1_end_min": load_min + epoch_min, "two_epochs_min": load_min + 2 * epoch_min,
+            "total_min": load_min + args.epochs * epoch_min}
+
+
+def eta_check(elapsed_min: float, step: int, steps_per_epoch: int, sec_per_step: float,
+              val_min: float, max_minutes: float) -> tuple[float, bool]:
+    """-> (minute from the script start at which epoch 1 + its validation ends, too_late)."""
+    end = elapsed_min + max(0, steps_per_epoch - step) * sec_per_step / 60 + val_min
+    return end, end > max_minutes / 2
+
+
 # ======================================================================== dry run
 def dry_run(args) -> int:
     gpus = world_size()
@@ -159,6 +201,13 @@ def dry_run(args) -> int:
     steps = math.ceil(micro / args.grad_accum) * args.epochs
     print(f"[dry-run] {micro} micro-batches/epoch/GPU · {steps} optimizer steps planned · "
           f"stop at {args.max_minutes} min (reserve {args.reserve_minutes} min)")
+    est = time_estimate(args, gpus)
+    print(f"[dry-run] estimate (LAB 2: 0.345 s/sample at 1280 px, 1 GPU): train {est['train_min_per_epoch']:.1f} min/epoch "
+          f"+ val ~{est['val_min_per_epoch']:.1f} min/epoch + load {est['load_min']:.1f} min -> "
+          f"{args.epochs} epochs ~{est['total_min']:.1f} min · 2 epochs ~{est['two_epochs_min']:.1f} min "
+          f"(budget {args.max_minutes} min · epoch 1 must end before {args.max_minutes / 2:.1f} min)")
+    if est["epoch1_end_min"] > args.max_minutes / 2:
+        print("[dry-run] WARNING: by this estimate epoch 2 would not finish · lower --image-size or --epochs")
     if args.lora_rank > int(os.environ.get("LORA_RANK", "16")):
         print(f"[dry-run] WARNING: lora_rank {args.lora_rank} > LORA_RANK for vLLM ({os.environ.get('LORA_RANK', '16')})")
     print("[dry-run] train-config.json that will be written to", args.results_dir / "train-config.json")
@@ -475,6 +524,7 @@ class Run:
         hard_deadline = a.max_minutes - 0.5
         history, step, stopped = [], 0, False
         t_train0 = time.time()
+        t_step1 = None              # end of optimizer step 1 (step 1 includes CUDA warm-up, so it is not timed)
         self.model.train()
         for epoch in range(1, a.epochs + 1):
             sampler.set_epoch(epoch)
@@ -506,6 +556,22 @@ class Run:
                     self.train_log.flush()
                     if step % 10 == 0:
                         self.log(f"step {step}/{total_steps} epoch {epoch} loss {tl:.4f} lr {lr_now:.2e} mem {mem}MB")
+                if step == 1:
+                    t_step1 = time.time()
+                elif epoch == 1 and t_step1 is not None and step == 1 + a.eta_probe_steps:
+                    sps = (time.time() - t_step1) / a.eta_probe_steps
+                    end, late = eta_check(self.elapsed_min(), step, steps_per_epoch, sps,
+                                          a.val_estimate_minutes, a.max_minutes)
+                    self.log(f"ETA: {sps:.2f} s/step · epoch 1 + validation ends at ~{end:.1f} min "
+                             f"(2 epochs need it before {a.max_minutes / 2:.1f} min) · "
+                             f"{a.epochs} epochs ~{end + (a.epochs - 1) * (end - self.elapsed_min() + step * sps / 60):.0f} min if not stopped")
+                    if self.any_flag(late):
+                        self.log("WARNING: epoch 1 ends after half of the time budget -> epoch 2 will not finish · "
+                                 "M4c needs train/val loss of >= 2 epochs. Restart with a smaller --image-size "
+                                 "(e.g. 768) and --max-minutes = 55 - minutes already used in the train phase.")
+                        if a.eta_abort:
+                            self.log("--eta-abort: stopping now (exit 3)")
+                            raise SystemExit(3)
                 if self.any_flag(self.elapsed_min() + self.reserve_min >= a.max_minutes):
                     stopped = True
                     self.log(f"time budget reached at step {step} (reserve {self.reserve_min:.1f} min) -> stop")

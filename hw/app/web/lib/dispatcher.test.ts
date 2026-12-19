@@ -283,7 +283,8 @@ describe('G5 · retry ≤ 3 with X-Attempt (DESIGN 6.4)', () => {
       ['172.18.0.6:8002', 0, false],
       ['172.18.0.5:8001', 1, true],
     ]);
-    expect(log.find((l) => l.kind === 'ok')!.params[9]).toBe('172.18.0.6:8002, 172.18.0.5:8001');
+    // data-upstream = ที่อยู่เดียวของ upstream ที่ตอบจริง (ที่อยู่สุดท้าย) · telemetry ยังนับทุกที่อยู่ที่ลอง (TC-FO-1)
+    expect(log.find((l) => l.kind === 'ok')!.params[9]).toBe('172.18.0.5:8001');
   });
 });
 

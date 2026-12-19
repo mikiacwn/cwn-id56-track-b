@@ -379,7 +379,15 @@ async function imageSize(): Promise<number | null> {
 // keeps bundlers from resolving optional modules at build time
 const optionalImport = (m: string): Promise<any> => import(/* webpackIgnore: true */ m);
 
-/** Reads the stored file and returns a data URL · resized so the long side = image_size when sharp + a size are available */
+/** JPEG quality of the resized image · same as ai/train/common.py prep_image() and prompt.md (quality 90) */
+export const JPEG_QUALITY = 90;
+let sharpWarned = false;
+
+/**
+ * Reads the stored file and returns a data URL · when a size is set (AI_IMAGE_SIZE / AI_TRAIN_CONFIG) the image gets
+ * the same step as common.prep_image(): EXIF rotation → RGB → long side shrunk to image_size (never enlarged,
+ * lanczos3) → JPEG quality 90. sharp missing → the original image is sent and a warning is logged once.
+ */
 export async function imageDataUrl(filePath: string): Promise<string> {
   let buf: Buffer = await fs.readFile(filePath);
   let mime = imageMime(buf) ?? 'image/jpeg';
@@ -387,10 +395,17 @@ export async function imageDataUrl(filePath: string): Promise<string> {
   if (size) {
     try {
       const sharp = (await optionalImport('sharp')).default;
-      buf = await sharp(buf).rotate().resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 95 }).toBuffer();
+      buf = await sharp(buf)
+        .rotate()
+        .resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' })
+        .jpeg({ quality: JPEG_QUALITY })
+        .toBuffer();
       mime = 'image/jpeg';
-    } catch {
-      /* sharp not installed → send the original image */
+    } catch (e) {
+      if (!sharpWarned) {
+        sharpWarned = true;
+        console.warn(`[dispatcher] sharp unavailable, sending original images (not resized to ${size}): ${errText(e)}`);
+      }
     }
   }
   return `data:${mime};base64,${buf.toString('base64')}`;

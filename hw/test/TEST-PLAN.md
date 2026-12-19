@@ -290,6 +290,16 @@ bash scripts/to-gif.sh                       # วิดีโอ → hw/evidenc
 | E7 | เวลาได้สถานะสุดท้ายของชุด 30 รายการ (TC-G1-3) | **≤ 60 วินาที** |
 | E8 | รอบ D5 ที่ `BUG_MODE=1`: กติกาที่ไม่ผ่าน (ในกลุ่ม R1–R4 และ G3–G6) | **≥ 3** กติกา |
 
+**ฝั่ง GPU (ระยะ C · ตรวจจากไฟล์ดิบด้วย `hw/app/tools/check_results.py` และ `make_reports.py` หลังคัดลอกผลกลับ)**
+
+| # | เงื่อนไข | ค่า |
+|---|---|---|
+| E9 | คุณภาพบนชุดวัดผลลับ (C2b): `total_exact_pct` ของ trained − baseline | **≥ +5.0** จุด (เป้าหมาย C2c: trained ≥ 85.0) · ระหว่างรอเฉลยลับใช้ validation ใน `COMPARE.md` เป็นตัวแทน |
+| E10 | ไฟล์ predictions และ loadgen ผ่าน K7 · K8 · K9 · K10 ของ `check_results.py` | **0** FAIL |
+| E11 | ความจุของแบบที่ 3 (`summary.json` → `c3.capacity`) | **> 0** และ ≥ ความจุของแบบที่ 2 |
+| E12 | Failover: error ของช่วง [40, 90) วินาที (`summary.json` → `failover.errors_40_90`) · K11 | **= 0** · มีบรรทัด connect() failed ของ 8002 ใน `nginx_error.log` ภายใน 10 วินาทีหลังหยุด |
+| E13 | ขั้น C1: 10 รายการแรกของ `ORDER` ผ่านเว็บโหมด GPU ได้สถานะสุดท้าย และทุก `request_id` พบใน `nginx_access.log` | **10 / 10** · upstream ครบทั้ง 8001 และ 8002 |
+
 ## 8. ความกำกวมของข้อกำหนดและสิ่งที่เลือก
 
 | # | ประเด็น | ที่เลือกในแผนนี้ |
