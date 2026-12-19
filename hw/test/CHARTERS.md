@@ -25,7 +25,7 @@
 - ส่ง multipart ตรงไปที่ API ด้วยไฟล์ผิดกติกา ได้ 4xx และไม่บันทึกอะไร (การตรวจอยู่ฝั่งเซิร์ฟเวอร์)
 
 **สิ่งที่พบ**
-- TODO (บันทึกใน `EXPLORATION.md · CH-01`)
+- ดู [EXPLORATION.md · CH-01](EXPLORATION.md#ch-01--ขอบของการรับชุดใบเสร็จ-g1--g2--g3) · 5 ข้อ (EXP-01 – 05 · เว็บผิดกลาง 1: กดส่งซ้ำในรอบเดียวกันได้ 2 batch)
 
 ---
 
@@ -48,7 +48,7 @@
 - `conf_pct` ของทุกใบในโหมดจำลอง = 90
 
 **สิ่งที่พบ**
-- TODO (บันทึกใน `EXPLORATION.md · CH-02`)
+- ดู [EXPLORATION.md · CH-02](EXPLORATION.md#ch-02--กติกาสถานะของใบเสร็จที่ค่าขอบ-r1r4--g7--รูปแบบจำลอง) · 4 ข้อ (EXP-06 – 09 · R1–R4/G7 ตรงทุกค่าขอบ · ส่วนต่อท้าย `-a` / ` (1)` ได้ค่าตั้งต้น)
 
 ---
 
@@ -70,7 +70,7 @@
 - ชุดที่ได้ 429 ไม่มีแถวใดถูกบันทึก และ `submit-error` บอกเวลาที่ต้องรอ
 
 **สิ่งที่พบ**
-- TODO (บันทึกใน `EXPLORATION.md · CH-03`)
+- ดู [EXPLORATION.md · CH-03](EXPLORATION.md#ch-03--dispatcher-ลำดับ-4--1--ลองซ้ำ--เพดาน-429-g4--g5--g6) · 3 ข้อ (EXP-10 – 12 · F-2 และ F-3 ผ่าน · ข้อความ error ดิบถึงผู้ส่งงาน)
 
 ---
 
@@ -91,7 +91,7 @@
 - CSV หัว `date,unit,total,ok,warn,alert,invalid,error,ok_rate` ตัวเลขตรงกับ `report-row` · เปลี่ยน `report-date` แล้วรายงานเปลี่ยนทันที
 
 **สิ่งที่พบ**
-- TODO (บันทึกใน `EXPLORATION.md · CH-04`)
+- ดู [EXPLORATION.md · CH-04](EXPLORATION.md#ch-04--การแก้ผลและรายงานรายวัน-g8--g9--g10--g11) · 3 ข้อ (EXP-13 – 15 · G8–G11 ตรงทุกค่าขอบ)
 
 ---
 
@@ -112,4 +112,4 @@
 - หยุด `mock-ai-1` → 20 รายการได้ `OK` ครบ · แถวของตัวที่หยุดเป็น `down` · `data-upstream` ทุกแถวเป็น 1 ที่อยู่ · หยุดทั้ง 2 → รายการได้ `ERROR` `data-attempts="3"` · `upstream-row` ยังเป็น 2 แถวของ upstream จริง `down` ทั้งคู่
 
 **สิ่งที่พบ**
-- TODO (บันทึกใน `EXPLORATION.md · CH-05`)
+- ดู [EXPLORATION.md · CH-05](EXPLORATION.md#ch-05--สิทธิ์--telemetry--load-balance-และ-failover-g12--v15--v16) · 3 ข้อ (EXP-16 – 18 · F-4 ผ่าน · สิทธิ์/LB/Failover ตรง)
