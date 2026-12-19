@@ -198,7 +198,13 @@ export function parseUpstreams(header: string | null | undefined): string[] {
   return header
     .split(/\s*,\s*|\s+:\s+/)
     .map((s) => s.trim())
-    .filter((s) => s !== '' && s !== '-');
+    .filter((s) => /^[^\s:,]+:\d+$/.test(s)); // เฉพาะ host:port · ตัดชื่อกลุ่ม upstream (เช่น "receiptrush" เมื่อล่มทั้งกลุ่ม) และ "-"
+}
+
+/** upstream ที่ตอบจริง = ที่อยู่สุดท้ายใน $upstream_addr (ใช้เป็น data-upstream) · ไม่มีที่อยู่ที่ถูกต้อง → null */
+export function answeredUpstream(header: string | null | undefined): string | null {
+  const a = parseUpstreams(header);
+  return a.length ? a[a.length - 1] : null;
 }
 
 export interface UpstreamEvent {
@@ -263,6 +269,10 @@ async function recordUpstreams(db: Queryable, events: UpstreamEvent[]): Promise<
       [e.upstream, e.responded ? 1 : 0, e.ok],
     );
   }
+}
+
+async function markAllUpstreamsFailed(db: Queryable): Promise<void> {
+  await db.query(`UPDATE upstream_stats SET last_fail_at = now(), last_ok = false`);
 }
 
 /** Default telemetry rows (6.5): mock → resolve mock-ai-0:8001 / mock-ai-1:8002 to the address NGINX reports · gpu → 127.0.0.1:8001/8002 */
@@ -433,7 +443,8 @@ export function parsedItems(text: string): Array<{ name: unknown; qty: unknown; 
 export interface AttemptResult {
   ok: boolean;
   httpStatus: number | null;
-  upstream: string | null;
+  upstream: string | null; // ที่อยู่เดียวของ upstream ที่ตอบ (data-upstream)
+  rawUpstream?: string | null; // $upstream_addr ตามที่ได้รับ (ใช้นับ telemetry ของทุกที่อยู่ที่ลอง)
   requestId: string | null;
   error: string | null;
   answer: Answer | null;
@@ -464,7 +475,8 @@ export async function sendAttempt(
       signal: ctrl.signal,
     });
     res.httpStatus = r.status;
-    res.upstream = r.headers.get('x-upstream'); // stored as received, never made up (5.3)
+    res.rawUpstream = r.headers.get('x-upstream'); // ตามที่ได้รับ ไม่แต่งเอง (5.3)
+    res.upstream = answeredUpstream(res.rawUpstream);
     res.requestId = r.headers.get('x-request-id');
     const text = await r.text(); // still under the 60 s timer
     if (r.status !== 200) {
@@ -711,8 +723,11 @@ export async function processItem(
     }
     if (body !== null) {
       last = await sendAttempt(item, attempts, body, opts);
-      if (last.upstream && last.httpStatus !== null) {
-        await recordUpstreams(pool, upstreamEvents(last.upstream, last.httpStatus)).catch((e) =>
+      if (last.httpStatus !== null) {
+        const events = upstreamEvents(last.rawUpstream ?? last.upstream, last.httpStatus);
+        // NGINX ตอบ 502/503/504 โดยไม่มีที่อยู่ upstream จริง (ทุกตัวล่ม/resolve ไม่ได้) → ถือว่าคำขอล่าสุดของทุก upstream ล้มเหลว
+        const allFailed = events.length === 0 && [502, 503, 504].includes(last.httpStatus);
+        await (allFailed ? markAllUpstreamsFailed(pool) : recordUpstreams(pool, events)).catch((e) =>
           console.warn(`[dispatcher] upstream_stats: ${errText(e)}`),
         );
       }

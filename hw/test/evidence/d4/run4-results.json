@@ -1,0 +1,3670 @@
+{
+  "config": {
+    "argv": [
+      "/Users/mikiaswong/.nvm/versions/node/v26.13.0/bin/node",
+      "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/specs",
+        "snapshotDir": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "acceptDownloads": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กติกาสถานะ R1–R4 · G7 · รูปแบบจำลอง",
+          "file": "01-rules.spec.ts",
+          "line": 55,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 R1 T = S = 499,999 ต่ำกว่าเส้น: i2_s499999_t499999 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1292,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:35.497Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--35385-ส้น-i2-s499999-t499999-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-3a2887f15cc5bc8ef83d",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 R1 T = S = 500,000 เท่ากับเส้น: i2_s500000_t500000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:36.861Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--63a29-น-i2-s500000-t500000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-80feeb568bb98c78fe2c",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 R1 T = S = 500,001 สูงกว่าเส้น: i2_s500001_t500001 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:38.116Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--dc2f4-น-i2-s500001-t500001-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-9828b5858c4ed41656f9",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-1 R2 ด้านขาด ต่าง 999: i2_s99001_t100000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:39.379Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--3433e--999-i2-s99001-t100000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-4b807599f66f5ceacc8e",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-2 R2 ด้านขาด ต่าง 1,000 (เท่ากับเส้น): i2_s99000_t100000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:40.627Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--b4289-เส้น-i2-s99000-t100000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-cded66e8985a55143aeb",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-3 R2 ด้านขาด ต่าง 1,001: i2_s98999_t100000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1276,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:41.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--d9503-01-i2-s98999-t100000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-5c94a0937d0dc5ebb75b",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-4 R2 ด้านเกิน ต่าง 999: i2_s100999_t100000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:43.140Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--5a27b-999-i2-s100999-t100000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-23145de936aa76699b5a",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-5 R2 ด้านเกิน ต่าง 1,000 (เท่ากับเส้น): i2_s101000_t100000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:44.399Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--e16bb-ส้น-i2-s101000-t100000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-57e00ddbebd96620e262",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-6 R2 ด้านเกิน ต่าง 1,001: i2_s101001_t100000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:45.665Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--2b303-1-i2-s101001-t100000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-b28eef6243c87047365a",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-7 R2 T = 21,000 ด้านเกิน ต่าง 210 / 211: i2_s21210_t21000 → OK · i2_s21211_t21000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:46.934Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--da73f-K-·-i2-s21211-t21000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-293eb324a92693ba749e",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-8 R2 T = 21,000 ด้านขาด ต่าง 210 / 211: i2_s20790_t21000 → OK · i2_s20789_t21000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:48.180Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--a57e0-K-·-i2-s20789-t21000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-dd866bb50da1e832050d",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-1 R3 I = 0 ต่ำกว่าเส้น: i0_s0_t21000 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:49.432Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--ca64d-่าเส้น-i0-s0-t21000-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-e9f7a99e3b1b1d327cb9",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 R3 I = 1 เท่ากับเส้น: i1_s21000_t21000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:50.680Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--553ec-บเส้น-i1-s21000-t21000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-5c49c6332dafcb8feaa2",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 R3 I = 2 สูงกว่าเส้น: i2_s21000_t21000 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:51.932Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--542c3-าเส้น-i2-s21000-t21000-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-216d6c0835a6bb3f8445",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 R4 t0 (total null) ต่ำกว่าเส้น: i2_s21000_t0 → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1279,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:53.189Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--ee8f4-เส้น-i2-s21000-t0-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-83e2b6f4a4ba7f10fe64",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 R4 T = 1 เท่ากับเส้น: i1_s1_t1 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1270,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:54.469Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--47075-1-เท่ากับเส้น-i1-s1-t1-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-5bfe834899e7f75b7726",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 R4 T = 2 สูงกว่าเส้น: i1_s2_t2 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:55.740Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--37e0c-2-สูงกว่าเส้น-i1-s2-t2-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-a4c65eb175a0f52dd5a6",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 G7 i0_s0_t600000 เข้า R1 · R2 · R3: i0_s0_t600000 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1290,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:56.995Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--4e36a--·-R3-i0-s0-t600000-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-4a0a1faf7971edeb6cab",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-2 G7 i0_s0_t0 เข้า R3 · R4: i0_s0_t0 → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:58.286Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--a38d1--R3-·-R4-i0-s0-t0-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-329d65c9f072a466600c",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-3 G7 i2_s100000_t600000 เข้า R1 · R2 (WARN ทั้งคู่): i2_s100000_t600000 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1286,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:27:59.542Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--cae7e-่-i2-s100000-t600000-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-0346fe73fe89dcf9fe45",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-4 G7 i0_s0_t1 เข้า R2 · R3 ที่ T เล็กสุด: i0_s0_t1 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:00.830Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--e7a36--T-เล็กสุด-i0-s0-t1-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-f80ac4446ae9f76be9d8",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบ lunch.jpg ได้ค่าตั้งต้น i2_s21000_t21000: lunch → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:02.102Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--a3485-i2-s21000-t21000-lunch-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-042691ec32c1b9708a3b",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-2 ข้อความต่อท้าย i2_s500000_t500000_a.jpg อ่านเฉพาะส่วนนำหน้า: i2_s500000_t500000_a → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:03.349Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--a13ab-i2-s500000-t500000-a-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-bbc8222de52d5e62f387",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-3 ไฟล์ PNG i0_s0_t21000.png ใช้รูปแบบเดียวกัน: i0_s0_t21000 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1258,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:04.609Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/01-rules-กติกาสถานะ-R1–R4--6f8ec-ียวกัน-i0-s0-t21000-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "815c25df935e4e7c3de0-e857f2c19a5651204295",
+              "file": "01-rules.spec.ts",
+              "line": 62,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-auth.spec.ts",
+      "file": "02-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "การเปิดระบบ · บัญชี · build-stamp · API ทดสอบ",
+          "file": "02-auth.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-V1-1 GET /api/health ตอบ 200 {\"status\":\"ok\"}",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:05.871Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/02-auth-การเปิดระบบ-·-บัญช-8f049-i-health-ตอบ-200-status-ok--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-6d987d3748f9e4a8fbd3",
+              "file": "02-auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "TC-V1-2 ล็อกอินได้ครบ 4 บัญชีด้วยรหัสผ่านของโหมดจำลอง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 795,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:05.976Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/02-auth-การเปิดระบบ-·-บัญช-ef4d3-ญชีด้วยรหัสผ่านของโหมดจำลอง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-66db8472095ec33098a5",
+              "file": "02-auth.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "TC-V1-3 รหัสผ่านผิดเข้าไม่ได้และแสดง login-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:06.772Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/02-auth-การเปิดระบบ-·-บัญช-2cea7-้าไม่ได้และแสดง-login-error-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-e46289ba61e7343e4279",
+              "file": "02-auth.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "TC-STAMP-1 build-stamp ทุกหน้าแสดง STUDENT_TAG · AI_MODE · commit สั้น · เวลา UTC",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 684,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:07.057Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/02-auth-การเปิดระบบ-·-บัญช-ab18d-DE-·-commit-สั้น-·-เวลา-UTC-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-c55135f6dd20a628480d",
+              "file": "02-auth.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "TC-API-1 API ทดสอบปฏิเสธเมื่อไม่มีหรือผิด X-Test-Key และไม่ล้างข้อมูล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:07.742Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/02-auth-การเปิดระบบ-·-บัญช-04f38-X-Test-Key-และไม่ล้างข้อมูล-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-046e7769abb81993fce0",
+              "file": "02-auth.spec.ts",
+              "line": 63,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-batch.spec.ts",
+      "file": "03-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G1 ขนาดชุด",
+          "file": "03-batch.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 ชุด 0 รายการถูกปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1476,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:09.008Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G1-ขนาดชุด-TC-G1-1-ชุด-0-รายการถูกปฏิเสธ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-8ec4f337675fb56d00a1",
+              "file": "03-batch.spec.ts",
+              "line": 18,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-2 ชุด 1 รายการถูกรับ และ data-urgent=false",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:10.485Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G1-ขนาดชุด-TC-G1--bed59-ูกรับ-และ-data-urgent-false-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-38338761647721148058",
+              "file": "03-batch.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-3 ชุด 30 รายการถูกรับครบ 30 แถว และได้สถานะสุดท้ายภายใน 60 วินาที",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2375,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:11.769Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G1-ขนาดชุด-TC-G1--368eb-สถานะสุดท้ายภายใน-60-วินาที-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-0cc89fe487cdab18d32b",
+              "file": "03-batch.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-4 ชุด 31 รายการถูกปฏิเสธทั้งชุด ไม่มีแถวใหม่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:14.145Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G1-ขนาดชุด-TC-G1--2fa2b-กปฏิเสธทั้งชุด-ไม่มีแถวใหม่-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-9a1dae404bd7cf7fd9e8",
+              "file": "03-batch.spec.ts",
+              "line": 61,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G2 ขนาดและชนิดรายการ",
+          "file": "03-batch.spec.ts",
+          "line": 69,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G2-1 ภาพ 5,242,879 ไบต์ (ต่ำกว่าเพดาน 1 ไบต์) ถูกรับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1448,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:15.434Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดราย-838c6--ต่ำกว่าเพดาน-1-ไบต์-ถูกรับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-a3c19c320b480db8cd1d",
+              "file": "03-batch.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-2 ภาพ 5,242,880 ไบต์ (เท่าเพดาน 5 MB) ถูกรับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:16.883Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดราย-8d747--ไบต์-เท่าเพดาน-5-MB-ถูกรับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-681919f70ac26e447ebc",
+              "file": "03-batch.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-3 ภาพ 5,242,881 ไบต์ปนกับภาพปกติ 2 ภาพ ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:18.327Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดราย-7238c-ภาพปกติ-2-ภาพ-ปฏิเสธทั้งชุด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-2b24fe280822aea633dd",
+              "file": "03-batch.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-4 ภาพ PNG ถูกรับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1287,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:19.762Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดรายการ-TC-G2-4-ภาพ-PNG-ถูกรับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-04a878b6d670b5b4a422",
+              "file": "03-batch.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-5 ไฟล์ PDF (ไม่ใช่ JPG/PNG) ปนกับภาพปกติ ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:21.050Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดราย-156ea--ปนกับภาพปกติ-ปฏิเสธทั้งชุด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-c8fcc0906fc4c44f8ce7",
+              "file": "03-batch.spec.ts",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-6 ไฟล์ข้อความที่ตั้งนามสกุล .jpg ปนกับภาพปกติ ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:22.325Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G2-ขนาดและชนิดราย-a00ea--ปนกับภาพปกติ-ปฏิเสธทั้งชุด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-cf929bcff45dde25160d",
+              "file": "03-batch.spec.ts",
+              "line": 114,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G3 งานด่วน",
+          "file": "03-batch.spec.ts",
+          "line": 124,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G3-1 ชุดด่วน 4 รายการถูกรับ data-urgent=true",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1336,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:23.614Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G3-งานด่วน-TC-G3--e271b-ยการถูกรับ-data-urgent-true-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-fdb5d43c3c06883cb49f",
+              "file": "03-batch.spec.ts",
+              "line": 127,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-2 ชุดด่วน 5 รายการถูกรับ data-urgent=true",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1304,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:24.952Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G3-งานด่วน-TC-G3--66037-ยการถูกรับ-data-urgent-true-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-fb7f2e24d58b3679c4ff",
+              "file": "03-batch.spec.ts",
+              "line": 136,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-3 ชุดด่วน 6 รายการถูกปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1300,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:26.257Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/03-batch-G3-งานด่วน-TC-G3-3-ชุดด่วน-6-รายการถูกปฏิเสธทั้งชุด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4fdad4abdc5211f09848-22d9eedc9d99c9cef114",
+              "file": "03-batch.spec.ts",
+              "line": 145,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-dispatcher.spec.ts",
+      "file": "04-dispatcher.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G4 ลำดับ 4 : 1 (data-seq)",
+          "file": "04-dispatcher.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G4-1 หยุด → ปกติ 10 + ด่วน 5 + ด่วน 5 → เปิด: ไม่มีด่วนติดกันเกิน 4 ขณะมีปกติรอ และด่วนทุกรายการถูกหยิบก่อนปกติรายการที่ 3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:27.561Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G4-ลำดับ-4-1-bfb00-รถูกหยิบก่อนปกติรายการที่-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-5cbea6b0bfdc1142fc47",
+              "file": "04-dispatcher.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-2 ค่าขอบ: ด่วนติดกัน 3 → ถัดไปเป็นด่วนได้ · ด่วนติดกัน 4 → ถัดไปต้องเป็นปกติ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:31.798Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G4-ลำดับ-4-1-52b3d-ิดกัน-4-→-ถัดไปต้องเป็นปกติ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-cd7a3104948bf8133e52",
+              "file": "04-dispatcher.spec.ts",
+              "line": 59,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-3 ไม่มีปกติรอ: ด่วน 10 รายการถูกหยิบติดกันได้ data-seq 1–10",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3305,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:35.056Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G4-ลำดับ-4-1-4e9df-หยิบติดกันได้-data-seq-1–10-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-1fd14ca82c310a4a098e",
+              "file": "04-dispatcher.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G5 ลองซ้ำ 3 ครั้ง",
+          "file": "04-dispatcher.spec.ts",
+          "line": 90,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G5-1 fail2: ล้มเหลว 2 ครั้งแล้วครั้งที่ 3 สำเร็จ → ผลปกติ data-attempts=3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3378,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:38.363Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G5-ลองซ้ำ-3--bd923-็จ-→-ผลปกติ-data-attempts-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-02404b1b1baf80cf104e",
+              "file": "04-dispatcher.spec.ts",
+              "line": 93,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-5 fail2 กับใบที่เข้า R1: ครั้งที่ 3 สำเร็จแล้วใช้กติกาตามปกติ → WARN data-attempts=3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3406,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:41.742Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G5-ลองซ้ำ-3--5d21e-ปกติ-→-WARN-data-attempts-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-38bc655d3c29e1cc03e7",
+              "file": "04-dispatcher.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-2 poison: ล้มเหลว 3 ครั้ง → ERROR data-attempts=3 ไม่มีครั้งที่ 4 · รายการอื่นในชุดได้ผลครบ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8617,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:45.149Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G5-ลองซ้ำ-3--c6cc8-4-·-รายการอื่นในชุดได้ผลครบ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-272cc688ad051de05dda",
+              "file": "04-dispatcher.spec.ts",
+              "line": 111,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-3 สำเร็จครั้งแรก → data-attempts=1 และมี data-seq · data-upstream · data-request-id",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1282,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:53.767Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G5-ลองซ้ำ-3--003d5--upstream-·-data-request-id-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-e1f6441505f16464f51b",
+              "file": "04-dispatcher.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-4 ผู้ส่งงานส่งรายการที่ได้ ERROR ใหม่ได้ (ได้แถวใหม่ แถวเดิมไม่ถูกลองครั้งที่ 4)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:28:55.050Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-G5-ลองซ้ำ-3--073d6-แถวเดิมไม่ถูกลองครั้งที่-4--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-00b12daff59974998087",
+              "file": "04-dispatcher.spec.ts",
+              "line": 141,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Outbox และหน้า /results",
+          "file": "04-dispatcher.spec.ts",
+          "line": 156,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-RES-1 ก่อนถูกหยิบ: QUEUED · data-seq ว่าง · data-attempts=0 · แถวใหม่อยู่บน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3199,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:01.419Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-Outbox-และหน-5065a--attempts-0-·-แถวใหม่อยู่บน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-456042e9aa2ce97ee61e",
+              "file": "04-dispatcher.spec.ts",
+              "line": 160,
+              "column": 3
+            },
+            {
+              "title": "TC-RES-2 รายละเอียดแถวแสดงรายการ items และ raw.text ที่โมเดลตอบ (JSON items + total)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1234,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:04.620Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/04-dispatcher-Outbox-และหน-ceea0-่โมเดลตอบ-JSON-items-total--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60c95e0d420445ace203-4b77ae502dfc2b134779",
+              "file": "04-dispatcher.spec.ts",
+              "line": 181,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-backlog.spec.ts",
+      "file": "05-backlog.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G6 เพดาน 200 และ HTTP 429",
+          "file": "05-backlog.spec.ts",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G6-1 P + n = 199 รับ และ P + n = 200 รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:05.857Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-f83a6-P-n-199-รับ-และ-P-n-200-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-71c1dd502ebfcfc11041",
+              "file": "05-backlog.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-2 P = 200 ส่งปกติ 1 (P + n = 201) → 429 + Retry-After: 60 และไม่บันทึกรายการ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7667,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:13.550Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-ea9f1-After-60-และไม่บันทึกรายการ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-7ca618513dc27630e7d9",
+              "file": "05-backlog.spec.ts",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-3 P = 200 ส่งปกติ 9 (P + n = 209) → 429 + Retry-After: 120",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:21.218Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-66291-n-209-→-429-Retry-After-120-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-33ef09e9226b832f7370",
+              "file": "05-backlog.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-5 P = 200 ส่งปกติ 30 (P + n = 230) → 429 + Retry-After: 240",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7606,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:28.884Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-9ede4-n-230-→-429-Retry-After-240-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-b4b0bb983225a9eec309",
+              "file": "05-backlog.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-4 P = 200 ชุดด่วน 5 รายการยังถูกรับ (ด่วนไม่นับใน P)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:36.492Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-279b7-ารยังถูกรับ-ด่วนไม่นับใน-P--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-3425e43e30048b4768d3",
+              "file": "05-backlog.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "TC-TEL-1 telemetry-pending นับเฉพาะรายการปกติ QUEUED + PROCESSING",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3411,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:44.276Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/05-backlog-G6-เพดาน-200-แล-36dc8-ายการปกติ-QUEUED-PROCESSING-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9bbfdc4087c38d986527-37a6d7adc5e02d4772c9",
+              "file": "05-backlog.spec.ts",
+              "line": 89,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "06-override.spec.ts",
+      "file": "06-override.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G8 การแก้ผล",
+          "file": "06-override.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G8-1 เหตุผล 9 ตัวอักษรถูกปฏิเสธ แสดง override-error และสถานะไม่เปลี่ยน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:47.691Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-3d22a-de-error-และสถานะไม่เปลี่ยน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-0f7c648cf823269d3836",
+              "file": "06-override.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-2 เหตุผล 10 ตัวอักษรถูกรับ: data-status ใหม่ · data-original-status คงเดิม",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2390,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:50.115Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-f32f2-data-original-status-คงเดิม-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-e402068472a2c00d2347",
+              "file": "06-override.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-3 เหตุผล 11 ตัวอักษรถูกรับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2417,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:52.506Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-G8-3-เหตุผล-11-ตัวอักษรถูกรับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-c093f219d1a6199acad3",
+              "file": "06-override.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-4 นับเป็น code point: ภาษาไทย 9 ตัว (ยอดไม่ตรง) ปฏิเสธ · 10 ตัว (ยอดอ่านผิด) รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3353,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:54.924Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-bf967-เสธ-·-10-ตัว-ยอดอ่านผิด-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-1e322694cfbfa29ae039",
+              "file": "06-override.spec.ts",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-5 ตัดช่องว่างหัวท้ายก่อนนับ: \"   abcdefghi   \" ปฏิเสธ · \"  abcdefghij  \" รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:29:58.279Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-76eae-ghi-ปฏิเสธ-·-abcdefghij-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-3c4dbb08ff19d455cec7",
+              "file": "06-override.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-6 ผู้ส่งงานแก้ผลไม่ได้: ไม่เห็น override-open และส่งคำขอแก้ผลซ้ำด้วยสิทธิ์ staff1 ไม่มีผล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "replay-status",
+                      "description": "403"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3689,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:01.654Z",
+                      "annotations": [
+                        {
+                          "type": "replay-status",
+                          "description": "403"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-6e7f9-้ำด้วยสิทธิ์-staff1-ไม่มีผล-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-fd64e148810ab7d95d9d",
+              "file": "06-override.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-7 เก็บประวัติการแก้ผล: แก้ 2 ครั้งแล้วเห็นผู้แก้ · สถานะเดิม → ใหม่ ครบ 2 รายการ และ data-original-status ยังเป็นผลของระบบ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3361,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:05.344Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/06-override-G8-การแก้ผล-TC-d1574-nal-status-ยังเป็นผลของระบบ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77b62ae3629109511c7-e9327eac3ee72bf4f771",
+              "file": "06-override.spec.ts",
+              "line": 113,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-report.spec.ts",
+      "file": "07-report.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G9 อัตราปกติรายวัน",
+          "file": "07-report.spec.ts",
+          "line": 65,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G9-1 ตัวหารเป็น 0 (มีแต่ INVALID และ ERROR) → data-ok-rate=NA · total นับ INVALID และ ERROR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3468,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:08.709Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G9-อัตราปกติรายว-33c80-total-นับ-INVALID-และ-ERROR-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-baf8b00a1a4884c3f3bb",
+              "file": "07-report.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-2 OK 8 · WARN 1 · ALERT 1 · INVALID 1 · ERROR 1 → 80.0 (ไม่นับ INVALID/ERROR) total 12 · ไม่แดง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3466,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:12.178Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G9-อัตราปกติรายว-278c1-LID-ERROR-total-12-·-ไม่แดง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-526bd31ac64bcc56277c",
+              "file": "07-report.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-3 ใช้สถานะหลังแก้ผล: OK 8 · WARN 1 · ALERT 1 แก้ OK 1 รายการเป็น WARN → 70.0 และขึ้นแดง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2454,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:15.646Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G9-อัตราปกติรายว-f8e17-เป็น-WARN-→-70-0-และขึ้นแดง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-01be9d81799eb4b71eef",
+              "file": "07-report.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-4 ปัดครึ่งขึ้น: OK 1 · WARN 15 (6.25) → 6.3 · OK 2 · WARN 1 (66.66…) → 66.7",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2530,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:18.101Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G9-อัตราปกติรายว-f37f6-OK-2-·-WARN-1-66-66…-→-66-7-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-0fc88d1f49a6e4653a11",
+              "file": "07-report.spec.ts",
+              "line": 103,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G10 สีแดงที่ค่าขอบ 80.0",
+          "file": "07-report.spec.ts",
+          "line": 116,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G10-1 OK 107 · WARN 27 (79.85 → 79.9) ต่ำกว่าเกณฑ์ 0.1 → red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:20.631Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G10-สีแดงที่ค่าข-fee25-79-9-ต่ำกว่าเกณฑ์-0-1-→-red-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-def4f173b121c6b19bbc",
+              "file": "07-report.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-2 OK 4 · ALERT 1 (80.0) เท่ากับเกณฑ์ → none (ALERT อยู่ในตัวหาร)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1398,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:25.816Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G10-สีแดงที่ค่าข-792b5--→-none-ALERT-อยู่ในตัวหาร--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-71a2a4a7ef2b3b39db73",
+              "file": "07-report.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-3 OK 109 · WARN 27 (80.147 → 80.1) สูงกว่าเกณฑ์ 0.1 → none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5214,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:27.214Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G10-สีแดงที่ค่าข-79fed-0-1-สูงกว่าเกณฑ์-0-1-→-none-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-b928d7cd7e021f2ce19c",
+              "file": "07-report.spec.ts",
+              "line": 135,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G11 CSV และหน้า /report",
+          "file": "07-report.spec.ts",
+          "line": 145,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G11-1 CSV คอลัมน์ตามลำดับ และตัวเลขตรงกับ report-row ทุกหน่วยงาน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:32.430Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G11-CSV-และหน้า--1906a-งกับ-report-row-ทุกหน่วยงาน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-54c0fc389fab94591ce4",
+              "file": "07-report.spec.ts",
+              "line": 149,
+              "column": 3
+            },
+            {
+              "title": "TC-RPT-1 /report เปิดมาเป็นวันนี้ (Asia/Bangkok) · 1 แถวต่อหน่วยงาน · total นับเฉพาะสถานะสุดท้าย",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3527,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:37.001Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G11-CSV-และหน้า--9404d--total-นับเฉพาะสถานะสุดท้าย-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-d67acc871778ecc66750",
+              "file": "07-report.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "TC-RPT-2 เปลี่ยน report-date แล้วรายงานเปลี่ยนตามทันทีโดยไม่ต้องกด Enter หรือปุ่ม",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1642,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:40.529Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/07-report-G11-CSV-และหน้า--ddab0-โดยไม่ต้องกด-Enter-หรือปุ่ม-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e87536d0fe995f6c4196-94e23273a3b02f9ecf9b",
+              "file": "07-report.spec.ts",
+              "line": 189,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "08-access.spec.ts",
+      "file": "08-access.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "G12 สิทธิ์ตามบทบาท",
+          "file": "08-access.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G12-1 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง: staff2 ไม่เห็น U1 · staff1 ไม่เห็น U2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:42.174Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/08-access-G12-สิทธิ์ตามบทบ-3884c-เห็น-U1-·-staff1-ไม่เห็น-U2-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cea20696fe121d00d088-bb021923bfdeb4f79639",
+              "file": "08-access.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-2 ผู้ตรวจทานเห็นทุกหน่วยงาน มีปุ่ม override-open และเปิด /report ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3055,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:44.694Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/08-access-G12-สิทธิ์ตามบทบ-f6176-ide-open-และเปิด-report-ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cea20696fe121d00d088-b02135340486fcb7396f",
+              "file": "08-access.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-3 ผู้ดูแลระบบเปิดได้เฉพาะ /telemetry: /submit · /results · /report ถูกปฏิเสธ และส่งงานซ้ำด้วยสิทธิ์ admin1 ไม่บันทึก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "replay-status",
+                      "description": "403"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2140,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:47.750Z",
+                      "annotations": [
+                        {
+                          "type": "replay-status",
+                          "description": "403"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/08-access-G12-สิทธิ์ตามบทบ-0615a-ด้วยสิทธิ์-admin1-ไม่บันทึก-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cea20696fe121d00d088-135e9285aac13e2a9646",
+              "file": "08-access.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-4 ผู้ส่งงานเปิด /telemetry และ /report ไม่ได้ และไม่เห็น override-open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:49.891Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/08-access-G12-สิทธิ์ตามบทบ-a9642-ด้-และไม่เห็น-override-open-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cea20696fe121d00d088-b7f495eb041f18dbbd09",
+              "file": "08-access.spec.ts",
+              "line": 70,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-5 ผู้ที่ยังไม่ล็อกอินถูกพากลับ /login หรือได้ 403 ทุกหน้า",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 157,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:51.157Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/08-access-G12-สิทธิ์ตามบทบ-590d3-บ-login-หรือได้-403-ทุกหน้า-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cea20696fe121d00d088-98a9c6df640e4fe26941",
+              "file": "08-access.spec.ts",
+              "line": 80,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "09-infra.spec.ts",
+      "file": "09-infra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Load balance และ Failover (โหมดจำลอง)",
+          "file": "09-infra.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-LB-1 ส่ง 30 รายการ → upstream-row 2 แถว data-count > 0 ทั้งคู่ และ nginx_access.log มี upstream 2 ที่อยู่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2504,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:51.317Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/09-infra-Load-balance-และ--78431-s-log-มี-upstream-2-ที่อยู่-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6034b3b3d5f1c6c68ba3-936a47fdfb8f36eae981",
+              "file": "09-infra.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TC-FO-1 docker compose stop mock-ai-1 → รอ 10 วินาที → ส่ง 20 รายการ → ได้สถานะสุดท้ายไม่ใช่ ERROR ครบ 20",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:30:53.823Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/09-infra-Load-balance-และ--48ba4-ะสุดท้ายไม่ใช่-ERROR-ครบ-20-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6034b3b3d5f1c6c68ba3-9d4f5742bf2907082277",
+              "file": "09-infra.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "TC-FO-2 หยุด mock-ai ทั้ง 2 ตัว → รายการได้ ERROR data-attempts=3 · upstream-row ยังเป็น 2 แถวของ upstream จริง (ไม่มีแถวชื่อกลุ่ม) และ down ทั้งคู่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T03:31:11.247Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/mikiaswong/Documents/CWN-muti/Home-workMiki/cwn-id56-track-b/hw/test/e2e/test-results/09-infra-Load-balance-และ--f2a28-วชื่อกลุ่ม-และ-down-ทั้งคู่-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6034b3b3d5f1c6c68ba3-2725d4611c80d9858ae1",
+              "file": "09-infra.spec.ts",
+              "line": 127,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T03:27:35.350Z",
+    "duration": 230551.16,
+    "expected": 83,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

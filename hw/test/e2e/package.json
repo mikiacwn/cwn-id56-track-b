@@ -1,0 +1,17 @@
+{
+  "name": "receiptrush-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright E2E ของ ReceiptRush (โจทย์ 8 · แทร็ก B · ระยะ D4/D5)",
+  "scripts": {
+    "test": "playwright test",
+    "list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "gif": "bash scripts/to-gif.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
