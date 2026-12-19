@@ -8,13 +8,15 @@ type Done = { size: number; urgent: boolean; batchId: string };
 export default function SubmitForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // กันกดส่งซ้ำ: ref เปลี่ยนทันที ต่างจาก state ที่รอ render ใหม่ (EXP-01)
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [count, setCount] = useState(0);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
     setDone(null);
@@ -43,6 +45,7 @@ export default function SubmitForm() {
     } catch {
       setError('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่');
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }

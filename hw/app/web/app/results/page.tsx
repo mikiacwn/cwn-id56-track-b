@@ -41,6 +41,18 @@ function text(v: unknown): string {
   return typeof v === 'object' ? JSON.stringify(v) : String(v);
 }
 
+/** ข้อความผิดพลาดสำหรับผู้ใช้ · ไม่แสดงข้อความดิบของ upstream/NGINX (อาจมี HTML และเวอร์ชันซอฟต์แวร์) (EXP-10 · EXP-16) */
+function friendlyError(raw: string): string {
+  const m = /HTTP\s+(\d{3})/.exec(raw);
+  const code = m ? Number(m[1]) : null;
+  if (code === 502 || code === 503 || code === 504 || /ECONNREFUSED|fetch failed|ENOTFOUND/i.test(raw))
+    return 'บริการอ่านใบเสร็จไม่พร้อมชั่วคราว ระบบลองซ้ำครบแล้ว กรุณาส่งใบนี้ใหม่ภายหลัง';
+  if (/timeout|abort/i.test(raw)) return 'บริการอ่านใบเสร็จตอบช้าเกิน 60 วินาที กรุณาส่งใบนี้ใหม่ภายหลัง';
+  if (code !== null && code >= 500) return 'บริการอ่านใบเสร็จอ่านรูปนี้ไม่สำเร็จ กรุณาตรวจรูปแล้วส่งใหม่';
+  if (code !== null) return `บริการอ่านใบเสร็จปฏิเสธคำขอ (รหัส ${code}) กรุณาส่งใบนี้ใหม่`;
+  return 'อ่านใบเสร็จไม่สำเร็จ กรุณาส่งใบนี้ใหม่ภายหลัง';
+}
+
 function Details({ r }: { r: ResultRow }) {
   const items = parsedList(r.parsed_items);
   const hasMore = items.length > 0 || r.raw_text || r.last_error || r.overrides.length > 0;
@@ -70,7 +82,7 @@ function Details({ r }: { r: ResultRow }) {
       )}
       {r.last_error && (
         <p className="small">
-          ข้อผิดพลาดล่าสุด: <code>{r.last_error}</code>
+          ข้อผิดพลาดล่าสุด: {friendlyError(r.last_error)}
         </p>
       )}
       {r.raw_text && (

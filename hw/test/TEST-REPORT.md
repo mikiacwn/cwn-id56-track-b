@@ -9,10 +9,11 @@
 | 1 | 2026-12-18 รอบแรก (ก่อนเพิ่ม TC-RES-2 · TC-G8-7) | 81 | 79 | 2 | 0 | [`run1.log`](evidence/d4/run1.log) · [`run1-results.json`](evidence/d4/run1-results.json) |
 | 2 | 2026-12-19 ครบ 83 TC | 83 | 81 | 2 | 0 | [`run2.log`](evidence/d4/run2.log) · [`run2-results.json`](evidence/d4/run2-results.json) |
 | 3 | หลังแก้ upstream ในเว็บ + ลอง `resolve` ใน NGINX | 83 | 82 | 1 | 0 | [`run3.log`](evidence/d4/run3.log) · [`run3-results.json`](evidence/d4/run3-results.json) |
-| 4 | หลังถอน `resolve` · ล่าสุด | 83 | 83 | 0 | 0 | [`run4.log`](evidence/d4/run4.log) · [`run4-results.json`](evidence/d4/run4-results.json) |
+| 4 | หลังถอน `resolve` | 83 | 83 | 0 | 0 | [`run4.log`](evidence/d4/run4.log) · [`run4-results.json`](evidence/d4/run4-results.json) |
+| 5 | หลังแก้ 3 จุดจาก D1 (EXP-01 · EXP-06 · EXP-10/16) · ล่าสุด | 83 | 83 | 0 | 0 | [`run5.log`](evidence/d4/run5.log) · [`run5-results.json`](evidence/d4/run5-results.json) |
 
 - Test Case ใน TEST-PLAN.md: **83** ข้อ · test ใน Playwright: **83** ข้อ (1 test ต่อ 1 TC ชื่อขึ้นต้นด้วยรหัส TC) · รหัสตรงกันทุกข้อ: ใช่
-- GIF: **83** ไฟล์ใน `hw/evidence/gif/TC-*.gif` (10 fps · กว้าง 960 px · 128 สี · ทุกไฟล์ ≤ 3 MB และ ≤ 20 วินาที · รวม ~63 MB) สร้างด้วย `e2e/scripts/to-gif.sh` จากวิดีโอของรอบ 4
+- GIF: **83** ไฟล์ใน `hw/evidence/gif/TC-*.gif` (10 fps · กว้าง 960 px · 128 สี · ทุกไฟล์ ≤ 3 MB และ ≤ 20 วินาที · รวม ~62 MB) สร้างด้วย `e2e/scripts/to-gif.sh` จากวิดีโอของรอบ 5
 
 ## ข้อที่ไม่ผ่านและการจัดสาเหตุ
 
@@ -24,11 +25,19 @@
 
 ระหว่างรอบ 1–2 ผู้เขียนสคริปต์แก้ **สคริปต์ผิด** 2 จุด (คืนสภาพ mock แล้วต้องรีสตาร์ต nginx เพราะ IP ของ mock สลับ · ใช้ `expect.soft` ใน TC-FO-1/2 ให้รายงานครบทุกเงื่อนไข) และเพิ่ม TC-RES-2 (FR-19) · TC-G8-7 (FR-20) · ไม่มีข้อที่จัดเป็น **แผนผิด**
 
+## แก้เว็บตามผลสำรวจ D1 (ก่อนรอบ 5)
+
+| ข้อค้นพบ | สาเหตุ | การแก้ | ยืนยัน |
+|---|---|---|---|
+| EXP-01 กดส่งซ้ำเร็ว ๆ ได้ 2 ชุด | **เว็บผิด** · `SubmitForm.tsx` กันกดซ้ำด้วย state ที่ยังเป็นค่าเก่าในรอบ render เดียวกัน | ใช้ `useRef` ล็อกทันทีที่กด | คลิก 3 ครั้งติดกัน → `POST /api/batches` 1 ครั้ง |
+| EXP-06 ข้อความต่อท้ายชื่อไฟล์ เช่น `-a` ทำให้ mock คืนค่าเริ่มต้น | **เว็บผิด** (mock) · `mock-ai/app.py` `NAME_RE` รับเฉพาะ `_`/`.` แต่โจทย์ 8 บอก "มีข้อความต่อท้ายได้" | ตัดเงื่อนไขอักขระหลังตัวเลขออก | `i2_s500000_t500000-a.jpg` → `WARN` |
+| EXP-10 · EXP-16 พนักงานเห็นข้อความผิดพลาดดิบ (JSON ของ upstream · HTML ของ NGINX 502 ที่บอกเวอร์ชัน) | **เว็บผิด** · `results/page.tsx` แสดง `last_error` ตรง ๆ | `friendlyError()` แปลงเป็นข้อความไทยตามรหัส HTTP · ข้อความดิบยังอยู่ใน DB และล็อก | หน้า `/results` ไม่มี JSON/HTML ดิบ · ภาพ [`C3-fix-friendly-error.png`](evidence/exploration/C3-fix-friendly-error.png) |
+
 ## Exit Criteria (จาก TEST-PLAN.md)
 
-รอบ 4 ผ่าน 83/83 (100%) · TC ขั้นต่ำ 18 ข้อของโจทย์ผ่านครบ · ไม่มีข้อบกพร่องประเภทเว็บผิดค้างอยู่ · เกณฑ์ `BUG_MODE=1` ตรวจในระยะ D5 (`BUG-HUNT.md`)
+รอบ 5 ผ่าน 83/83 (100%) · TC ขั้นต่ำ 18 ข้อของโจทย์ผ่านครบ · ไม่มีข้อบกพร่องประเภทเว็บผิดค้างอยู่ · เกณฑ์ `BUG_MODE=1` ตรวจในระยะ D5 (`BUG-HUNT.md`)
 
-## ผลรายข้อ (รอบ 4 · ล่าสุด)
+## ผลรายข้อ (รอบ 4 · รอบ 5 ผลเหมือนกันทุกข้อ ดู `run5-results.json`)
 
 | # | TC | ชื่อ | ไฟล์ spec | ผล | เวลา (วินาที) | GIF |
 |---|---|---|---|---|---|---|

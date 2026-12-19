@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 app = FastAPI()
 DELAY_MS = float(os.environ.get("MOCK_DELAY_MS", "200"))
 INSTANCE = os.environ.get("MOCK_INSTANCE", "mock-ai")
-NAME_RE = re.compile(r"^i([0-9]+)_s([0-9]+)_t([0-9]+)(?=[_.]|$)")
+NAME_RE = re.compile(r"^i([0-9]+)_s([0-9]+)_t([0-9]+)")  # ข้อความต่อท้ายแบบใดก็ได้ เช่น _a · -a · " (1)" (EXP-06)
 CONF_LOGPROB = math.log(0.905)
 MODELS = ["Qwen/Qwen3-VL-2B-Instruct", "receiptrush"]
 
