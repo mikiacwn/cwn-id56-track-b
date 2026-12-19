@@ -101,6 +101,12 @@ def record(base: str, scene: str, out: Path, raw_dir: Path, seconds: float, dela
         br = p.chromium.launch()
         ctx = br.new_context(base_url=base, viewport={"width": W, "height": H}, locale="th-TH",
                              record_video_dir=str(raw_dir), record_video_size={"width": W, "height": H})
+        # ตรึง build-stamp ไว้ขอบล่างของจอตอนอัดเท่านั้น (ไม่แก้เว็บ) ให้เห็นในทุกเฟรม แม้ตารางผลยาวเกินจอ (README ขั้นที่ 6)
+        ctx.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+  const st = document.createElement('style');
+  st.textContent = '[data-testid="build-stamp"]{position:fixed!important;left:0;right:0;bottom:0;z-index:2147483647;background:#fff}body{padding-bottom:34px}';
+  document.head.appendChild(st);
+});""")
         page = ctx.new_page()
         t_open = time.monotonic()
         t_show = scene_e2e(page, files or [], wait_s) if scene == "e2e" else scene_telemetry(page, seconds)
