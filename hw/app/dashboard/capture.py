@@ -34,6 +34,7 @@ FRAME_CAP_BYTES = 150 * 1024
 VAST_URL = "https://cloud.vast.ai/instances/"
 REMOTE_FRAMES = "~/evidence/evidence/live/timelapse/frames/"
 PHASES = ("train", "eval")
+VAST_LABEL = os.environ.get("STUDENT_TAG", "hw-56b-y7d6wx")
 
 # Blur rules: known account widgets by selector, plus a text scan (emails · balances that are not $/hr ·
 # long key-like strings) so a changed Vast.ai layout still gets blurred. The $/hr price of the instance stays visible.
@@ -79,9 +80,12 @@ def next_index(frames: Path, phase: str) -> int:
 
 
 def upload(path: Path, args) -> None:
-    cmd = ["scp", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-P", str(args.ssh_port)]
-    if args.ssh_key:
-        cmd += ["-i", str(Path(args.ssh_key).expanduser())]
+    key = ["-i", str(Path(args.ssh_key).expanduser()), "-o", "IdentitiesOnly=yes"] if args.ssh_key else []
+    if not getattr(args, "_remote_dir_ok", False):   # scp to a missing folder fails (found on the rental day)
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-p", str(args.ssh_port), *key,
+                            args.ssh, f"mkdir -p {REMOTE_FRAMES}"], capture_output=True, text=True)
+        args._remote_dir_ok = r.returncode == 0
+    cmd = ["scp", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-P", str(args.ssh_port), *key]
     cmd += [str(path), f"{args.ssh}:{REMOTE_FRAMES}"]
     t = time.time()
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -113,6 +117,11 @@ def capture_vast(page, out: Path) -> int:
     page.reload(wait_until="domcontentloaded")
     try:
         page.wait_for_load_state("networkidle", timeout=8000)
+    except Exception:
+        pass
+    try:                                          # show only this track's instance (label tab "hw-56b-… (1)")
+        page.get_by_text(re.compile(r"^\s*" + re.escape(VAST_LABEL) + r"\s*\(\d+\)\s*$")).first.click(timeout=4000)
+        page.wait_for_timeout(500)
     except Exception:
         pass
     page.add_style_tag(content=BLUR_CSS)
