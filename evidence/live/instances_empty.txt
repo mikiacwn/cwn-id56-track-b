@@ -1,0 +1,3 @@
+2026-12-20T06:12:53Z
+ID  Machine  Status  Num  Model  Util. %  vCPUs  RAM  Storage  SSH Addr  SSH Port  $/hr  Image  Net up  Net down  R  Label  age(hours)
+# source: GET https://console.vast.ai/api/v1/instances/ (vastai CLI equivalent of `vastai show instances`) -> total_instances=0 instances=[]
