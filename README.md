@@ -33,7 +33,7 @@ docker compose up -d --build
 | ขั้น C1 เว็บ → GPU | 10/10 รายการได้สถานะ · request_id พบใน `nginx_access.log` ครบ · 8001 และ 8002 | [`E2E.md`](hw/results/deploy/E2E.md) · [`gpu-e2e.gif`](hw/evidence/gif/gpu-e2e.gif) |
 | ความจุ c1 / c2 / c3 | **2 / 128 / 128** ผู้ใช้พร้อมกัน (SLO: TTFT p95 ≤ 2 s · ≥ 15 tok/s · error < 1%) · c3 ที่ N = 128 ได้ 8052 tok/s | [`SERVING.md`](hw/results/serving/SERVING.md) · [`summary.json`](hw/results/serving/summary.json) · [`gpu-load.gif`](hw/evidence/gif/gpu-load.gif) |
 | Failover | หยุด GPU 1 ที่วินาที 30 ภายใต้ 64 ผู้ใช้ · error [40, 90) = **0** | [`failover_timeline.json`](hw/results/serving/failover_timeline.json) · [`gpu-failover.gif`](hw/evidence/gif/gpu-failover.gif) |
-| ส่งมอบ | ส่งมอบได้แบบมีเงื่อนไข (เว็บ 83/83 · Bug Hunt 3/3 · ข้อจำกัด NGINX `max_fails` ที่ c3 N = 256) | [`DELIVERY.md`](hw/DELIVERY.md) |
+| ส่งมอบ | เว็บและโหมดจำลอง: ส่งมอบได้ (83/83 · Bug Hunt 3/3) · Serving บน GPU: ยังไม่ส่งมอบตาม Exit Criteria จนกว่าจะแก้ค่า NGINX และวัด c3 ใหม่ (502 จำนวน 463 คำขอที่ c3 N = 256) | [`DELIVERY.md`](hw/DELIVERY.md) |
 | หลักฐานสด | heartbeat 584 บรรทัด · timelapse train/eval · vast_instance_start/end | branch [`evidence-live`](../../tree/evidence-live/evidence/live) |
 | ค่าใช้จ่าย | **1.390 USD** (2× RTX 4090 · 1.66 ชั่วโมง · ตาม `vast_billing.csv`) | [`cost.md`](hw/results/cost.md) |
 | ขั้นตอนเช่า | คำสั่งทั้งหมด + สิ่งที่แก้ในวันจริง | [`RUNBOOK.md`](hw/RUNBOOK.md) |

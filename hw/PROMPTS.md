@@ -98,4 +98,4 @@ update ในgit แล้วลองเช้ค
 6. teardown (06:02–06:12Z): `curves.png` · `check_results.py` · timelapse MP4 · คัดลอกผลกลับ (sha256 ตรงกับ heartbeat สุดท้ายทั้ง 25 ไฟล์) · recorder `final_push=ok` · ลบเครื่อง 06:12:16Z · `vast_backcheck.mp4` 06:13Z
 7. หลังลบเครื่อง: `make_reports.py all` → เขียนส่วนวิเคราะห์ (คอขวด · Overfitting · id ที่ตอบผิดจากสัญญาณในไฟล์ผล) → `COMPARE.md` · `SERVING.md` · `DELIVERY.md` · `cost.md` (ช่องค่าใช้จ่ายรอ billing CSV)
 
-คำตอบของ AI: บันทึกวันเช่าท้าย [`RUNBOOK.md`](RUNBOOK.md) · รายงานใน `results/`
+คำตอบของ AI: [`results/answers/M-phase.md`](results/answers/M-phase.md) · [`C-phase.md`](results/answers/C-phase.md) · [`E-phase.md`](results/answers/E-phase.md) · บันทึกวันเช่าท้าย [`RUNBOOK.md`](RUNBOOK.md) · รายงานใน `results/`
