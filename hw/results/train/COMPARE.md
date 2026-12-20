@@ -10,6 +10,20 @@
 - ส่วนต่าง total_exact_pct (trained − baseline) บน validation = **+5.0** จุด (เกณฑ์บนชุดวัดผลลับ: ≥ +5.0 และ trained ≥ 85.0)
 - checkpoint ที่เลือก: `epoch-2` (เลือกจาก val_metric บน validation เท่านั้น) · epochs 3 · batch 8 · lr 0.0002 · image_size 1024 · LoRA rank 16 · GPU 2
 
+### 1.1 โมเดลฐานห่อคำตอบด้วย code fence · ตัวเลขทั้ง 2 วิธีแปลง
+
+- โมเดลฐานห่อคำตอบด้วย `` ```json … ``` `` ทั้งที่ `prompt.md` สั่งว่า "no code fences" · นับจาก `raw.text` ที่ขึ้นต้นด้วย `` ``` ``: validation baseline **89 จาก 100** · trained 0 จาก 100 (`val_predictions.jsonl`) · ชุดวัดผลลับ baseline **92 จาก 100** (`baseline_predictions.jsonl`) · trained 0 จาก 100 (`predictions.jsonl`)
+- กติกาการแปลงของเรา: ถ้า `raw.text` ขึ้นต้นด้วย fence ให้ตัดบรรทัดเปิดและปิดออกก่อนแปลง JSON · `strip_fence()` ใน `hw/app/ai/eval/answer.py` (ฝั่งเว็บคือ `stripFence()` ใน `hw/app/web/lib/answer.ts`) · ใช้กับทั้ง 2 โมเดลเหมือนกัน · ช่อง `answer` ในไฟล์ predictions ทุกไฟล์และตารางหัวข้อ 1 มาจากกติกานี้
+- ตัวเลขทั้ง 2 วิธี บน validation 100 ใบ (คำนวณซ้ำจาก `raw.text` ใน `val_predictions.jsonl`):
+
+| วิธีแปลง `raw.text` | baseline json_valid_pct | baseline total_exact_pct | baseline items_exact_pct | trained json_valid_pct | trained total_exact_pct | trained items_exact_pct | ส่วนต่าง total_exact |
+|---|---|---|---|---|---|---|---|
+| ตัด fence ก่อนแปลง (ที่รายงาน) | 100.0 | 93.0 | 67.0 | 100.0 | 98.0 | 93.0 | +5.0 |
+| ไม่ตัด fence (`json.loads` ตรง ๆ) | 11.0 | 10.0 | 9.0 | 100.0 | 98.0 | 93.0 | +88.0 |
+
+- เรารายงานแบบตัด fence เป็นตัวเลขหลัก เพราะส่วนต่าง +88.0 ของแบบไม่ตัดมาจากรูปแบบคำตอบ ไม่ใช่ความสามารถอ่านใบเสร็จ · ผลของ LoRA ที่วัดได้จริงมี 2 ส่วน: เลิกห่อ fence (89 → 0 ใบ) และอ่านถูกขึ้น (total +5.0 · items +26.0)
+- บนชุดวัดผลลับ ถ้าแปลง `raw.text` ของ baseline แบบไม่ตัด fence จะแปลง JSON ได้ 8 จาก 100 ใบ (ช่อง `answer` ในไฟล์ที่ส่งเป็นแบบตัด fence: ไม่เป็น `null` 100 จาก 100) · trained ได้ 100 จาก 100 ทั้ง 2 วิธี
+
 ## 2. Overfitting (M4c · ตัวเลขจาก `train-log.csv` และ `val-log.csv`)
 
 | epoch | step | train_loss เฉลี่ยใน epoch | val_loss | val total_exact_pct |
@@ -49,3 +63,16 @@
 | `5b3f687d` | conf_pct 53 (ต่ำสุดของชุด) · ผลรวมรายการ 3,891,000 ≠ total 3,112,800 |
 
 - ภาพรวมบนชุดวัดผลลับจากไฟล์ผล (ไม่มีเฉลย): json_valid 100/100 ทั้ง 2 โมเดล · trained ตอบ total ได้ 97/100 (null 3) · baseline 100/100 · ตอบ total ตรงกัน 93/100 ใบ · ต่างกัน 7 ใบ: 3 ใบ null ข้างบน · `288da034` · `47a205bb` · `de7d9ce6` · `3bbe2fae` (baseline 50,000 → trained 31,500 · conf 99 · ใบที่ trained น่าจะแก้ถูก เช่นยอดเงินสดที่จ่าย vs ยอดรวม ต้องดูภาพ)
+
+## 4. โอกาสผ่านเกณฑ์ C2b บนชุดวัดผลลับ (trained − baseline ≥ 5.0)
+
+- ไม่มีเฉลยของชุดวัดผลลับ จึงยังไม่ทราบคะแนนจริง · สิ่งที่บอกได้จากไฟล์ผล: ค่า `total` ของ trained ต่างจาก baseline **7 จาก 100 id** · อีก 93 id ตอบเหมือนกัน จึงถูกหรือผิดพร้อมกัน ส่วนต่างของ total_exact_pct ทั้งหมดจึงมาจาก 7 id นี้
+- ใน 7 id นี้ trained ตอบ `"total": null` 3 id ซึ่งนับถูกได้เฉพาะเมื่อเฉลยของใบนั้นเป็น `null` ด้วย (baseline อ่าน 3 ใบนี้ได้ 156000 · 200200 · 42000) → ถ้า 3 ใบนั้นมียอดรวมจริง trained ถูกเพิ่มได้มากสุด 4 ใบ ส่วนต่างเป็นได้ **มากสุด +4.0** ต่ำกว่าเกณฑ์ +5.0
+- เหตุผล: โมเดลฐานอ่าน `total` ได้ดีอยู่แล้ว (93.0% บน validation เมื่อตัด fence) จึงเหลือที่ให้ดีขึ้นน้อย · บน validation trained แก้ได้ 5 ใบและไม่ทำใบใดเสีย จึงได้ +5.0 พอดีเกณฑ์ · ส่วนที่ LoRA ช่วยมากคือ `items` (67.0 → 93.0) ซึ่งไม่ใช่ตัวชี้วัดของ C2b
+- เกณฑ์ C2c (trained ≥ 85.0) ยังเป็นไปได้: trained ตอบ `total` เป็นตัวเลข 97 จาก 100 ใบ
+
+## 5. ช่วงเวลาที่ timelapse ครอบคลุม
+
+- `evidence/live/timelapse/frames/` (branch `evidence-live`) มี `train_0001.jpg` … `train_0032.jpg` และ `eval_0001.jpg` … `eval_0006.jpg` รวม 38 เฟรม ทุกเฟรมมี sha256 ใน `heartbeat.jsonl`
+- เฟรมแรก `train_0001.jpg` แสดงเวลา 05:06:44 UTC บนภาพ (ช่อง Training ยังเป็น "waiting for train-log.csv") = 2 วินาทีก่อน optimizer step 1 ของรอบที่ใช้จริง (`train-log.csv` step 1 เวลา 05:06:46.220Z) · เฟรมสุดท้ายของช่วงเทรน `train_0032.jpg` 05:17:01Z หลัง step 300 (05:14:30.866Z)
+- phase `train` ใน heartbeat เริ่ม 05:04:06Z · ช่วง 05:04–05:06Z เป็นการรันเทรนรอบแรกที่ล้มทันที (`RuntimeError: Failed to find C compiler` ของ triton · `RUNBOOK.md` ตารางปัญหา) ก่อนติดตั้ง gcc แล้วรันซ้ำ · เฟรม 6 เฟรมที่ถ่ายช่วงนั้น (05:04:11–05:05:51Z) ส่งขึ้นเครื่องที่เช่าไม่สำเร็จ (`scp: dest open ... No such file or directory` · `RUNBOOK.md` ตารางปัญหา) จึงไม่ได้เข้า heartbeat และไม่ได้อยู่ใน timelapse · timelapse ที่ส่งจึงครอบคลุมรอบเทรนที่ใช้จริงตั้งแต่ก่อน step 1 แต่ไม่ครอบคลุม 2 นาที 38 วินาทีแรกของ phase `train`

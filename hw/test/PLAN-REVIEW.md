@@ -1,8 +1,10 @@
 # ผลตรวจ Test Plan · ReceiptRush (โจทย์ 8 · แทร็ก B)
 
-## ผู้ตรวจ (บัญชีและ CLI ของคุณ)
+## ผู้ตรวจ
 
-บัญชี `cyolo1` · CLI `Codex CLI`
+บัญชี `cyolo1` · CLI `Codex CLI` (model `gpt-6-luna` · effort high ตาม ledger) · ผู้เขียน Test Plan คือ Claude จึงเป็นการตรวจไขว้ต่างค่าย
+
+หลักฐานการเรียก: `hw/agent-team/d3-review/ledger.jsonl` แถว node `D3` (run `hw56b-d3-review` · 2026-12-19 10:19:53–10:21:20 +07:00 · 86.52 วินาที · status `ok`) · เป็น ledger ของ run ตรวจไขว้ที่เก็บแยกโฟลเดอร์ ไม่ได้อยู่ใน `hw/agent-team/ledger.jsonl` ซึ่งมีเฉพาะ 15 การเรียกของระยะ B (B01–B13)
 
 ## สรุป
 
@@ -22,7 +24,7 @@
 | F-3 | กลาง | TC-G6-2, TC-G6-3, TC-G6-5; หัวข้อ 6.1 FR-03 | เคสตรวจ HTTP 429, `Retry-After` และ `submit-error` แต่ไม่ตรวจว่าเนื้อความแจ้งเวลารอเป็นนาทีและสอดคล้องกับค่า `Retry-After`; การมีข้อความผิดหรือไม่บอกเวลายังผ่านตามผลคาดปัจจุบัน | REQUIREMENTS.md หัวข้อ FR-03 ระบุให้ “บอกเป็นนาทีในข้อความ”; HOMEWORK-README.md หัวข้อข้อกำหนดของเว็บเพื่อการตรวจ บรรทัด 805 ระบุการตอบ 429 พร้อม `Retry-After` | เพิ่ม assertion บน `submit-error` ว่าระบุเวลารอเป็นนาทีที่สอดคล้องกับ `Retry-After` ในกรณี 201, 209 และ 230 |
 | F-4 | กลาง | TC-G12-3; TC-TEL-1; หัวข้อ 6.1 FR-14 | มีการทดสอบว่า admin เปิด `/telemetry` ได้และเปิดหน้าอื่นไม่ได้ แต่ไม่มี assertion ว่าหน้า telemetry ไม่แสดงข้อมูลใบเสร็จ จึงยังไม่ตรวจข้อจำกัดข้อมูลของบทบาท admin โดยตรง | HOMEWORK-README.md หัวข้อ “กติกากลาง” G12 บรรทัด 383 ระบุ admin ใช้หน้า `/telemetry` อย่างเดียว; REQUIREMENTS.md หัวข้อ FR-14 ระบุว่า telemetry “ไม่แสดงข้อมูลใบเสร็จ” | เพิ่ม assertion ใน TC-G12-3 หรือ TC-TEL-1 ว่าไม่มีชื่อไฟล์/ยอด/รายการ/ข้อมูลใบเสร็จใน DOM และข้อมูลที่หน้า telemetry โหลด |
 
-## ผลการแก้ (ผู้เขียน Test Plan: Claude · ผู้ตรวจ: `cyolo1` Codex CLI · หลักฐานการเรียกอยู่ใน `hw/agent-team/d3-review/ledger.jsonl` แถว node `D3`)
+## ผลการแก้
 
 | รหัส | ความรุนแรง | ผล |
 |---|---|---|
