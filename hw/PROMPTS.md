@@ -72,3 +72,30 @@
 5. "แก้ 3 จุดเลย" = แก้ข้อค้นพบของ D1 ที่เลือก: กันกดส่งซ้ำ (EXP-01) · mock รับข้อความต่อท้ายชื่อไฟล์แบบใดก็ได้ (EXP-06) · ข้อความผิดพลาดภาษาไทยแทนข้อความดิบ (EXP-10/16) → รันรอบ 5 ผ่าน 83/83 (commit 7fa4832) · `test/TEST-REPORT.md`
 
 คำตอบของ AI: [`results/answers/D-phase.md`](results/answers/D-phase.md)
+
+## ระยะ M · C · E · วันเช่า GPU (M1–M4 · C1–C5 · E1–E3)
+
+- **วันที่:** 2026-12-20 11:47–13:30 น. (เวลาไทย · 04:47–06:30 UTC) · **เครื่องมือ:** Claude Code (Claude Opus 5.5) บัญชีหลักเป็นผู้ประสานงาน + subagent 1 ตัวต่อแทร็ก (แทร็ก A และแทร็ก B เช่าพร้อมกันคนละเครื่อง · แบ่งพอร์ตบนเครื่องเราและใช้ไฟล์ล็อก `web.lock` ร่วมกันสำหรับเว็บโหมด GPU)
+- **ข้อมูลที่ให้ AI อ่าน:** `hw/RUNBOOK.md` (เขียนและซ้อมไว้ก่อนวันเช่า) · README หัวข้อการเช่าเครื่อง · รูปแบบไฟล์ผล · K1–K15 · เกณฑ์คะแนน · `problems/08_receiptrush.md` · ชุด T0 (`recorder.py` ตรวจ sha256 `954d3c36…4f3a` · ชุดวัดผลลับ zip ส่งขึ้นเครื่องที่เช่าเท่านั้น)
+- **ความลับ:** token / API key อยู่ในไฟล์นอก repository และส่งขึ้นเครื่องที่เช่าผ่าน stdin ของ ssh เท่านั้น (ไม่อยู่ใน prompt · ไม่อยู่ในล็อก)
+
+### พรอมต์ที่ใช้
+
+```text
+เช่าเครื่องแล้ว 2× RTX 4090 (instance 66892954) ทำแทร็ก B ตาม RUNBOOK ให้ครบ setup → train → eval → serve → load → failover → teardown
+ลบเครื่องให้เสร็จก่อน 15:30 น. · หลังลบเครื่องเติม COMPARE / SERVING / DELIVERY / cost จากไฟล์ดิบ · ยังไม่ทำ Release และ tag hw-final
+```
+
+```text
+update ในgit แล้วลองเช้ค
+```
+
+1. setup: recorder เป็นงานแรก (heartbeat แรก 04:48:52Z) · push แรกได้ 403 เพราะ token ยังไม่มีสิทธิ์เขียน → แก้สิทธิ์ token บน GitHub ("update ในgit แล้วลองเช้ค") → recorder push สำเร็จเอง 04:56:55Z · ติดตั้ง vLLM 0.35.0 · ดาวน์โหลดโมเดล (แก้ `brotli`) · `prepare_data.py` (800 / 100)
+2. train (05:04–05:17Z): รอบแรกล้มที่ triton หา C compiler ไม่เจอ → ติดตั้ง gcc แล้วรันซ้ำในช่วงเดิม · 3 epoch 9.9 นาที · timelapse ทุก 20 วินาทีพร้อมหน้า Vast.ai ที่กรองเฉพาะเครื่องป้ายนี้
+3. serve/eval (05:17–05:23Z): แก้ `map_hash_bucket_size` ของ NGINX · eval validation + ชุดวัดผลลับ ทั้ง baseline และ trained ผ่าน NGINX บน 2 replica
+4. C1 (05:23Z): เว็บบนเครื่องเรา โหมด GPU → SSH tunnel → NGINX · 10/10 · `gpu-e2e.gif` · `E2E.md`
+5. load (05:25–05:58Z): `run_load.sh` c1 → c2 → c3 · ฉาก `gpu-load.gif` (c3 run 2 + web feeder) · failover (05:59Z) + `gpu-failover.gif`
+6. teardown (06:02–06:12Z): `curves.png` · `check_results.py` · timelapse MP4 · คัดลอกผลกลับ (sha256 ตรงกับ heartbeat สุดท้ายทั้ง 25 ไฟล์) · recorder `final_push=ok` · ลบเครื่อง 06:12:16Z · `vast_backcheck.mp4` 06:13Z
+7. หลังลบเครื่อง: `make_reports.py all` → เขียนส่วนวิเคราะห์ (คอขวด · Overfitting · id ที่ตอบผิดจากสัญญาณในไฟล์ผล) → `COMPARE.md` · `SERVING.md` · `DELIVERY.md` · `cost.md` (ช่องค่าใช้จ่ายรอ billing CSV)
+
+คำตอบของ AI: บันทึกวันเช่าท้าย [`RUNBOOK.md`](RUNBOOK.md) · รายงานใน `results/`

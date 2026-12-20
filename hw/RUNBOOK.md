@@ -80,7 +80,8 @@ git clone --branch evidence-live --single-branch \
 mkdir -p ~/hw/results ~/hw/logs && echo setup > ~/hw/PHASE
 nohup python3 ~/recorder.py --nonce "$NONCE" --examinee 56b \
   --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE > ~/recorder.log 2>&1 &
-echo $! > ~/hw/logs/recorder.pid
+sleep 1; pgrep -f 'python3 /root/recorder.py' > ~/hw/logs/recorder.pid   # pid ของ python เอง (ไม่ใช่ subshell) · kill ต้องถึงตัว recorder
+mkdir -p ~/evidence/evidence/live/timelapse/frames                       # scp ของ capture.py ต้องมีโฟลเดอร์ปลายทาง
 cp ~/vast_instance_start.json ~/evidence/evidence/live/
 sleep 15 && tail -3 ~/recorder.log                                 # ต้องเห็น heartbeat seq 1 · ไม่มี error
 ```
@@ -90,11 +91,11 @@ sleep 15 && tail -3 ~/recorder.log                                 # ต้อ�
 ```bash
 git clone https://x-access-token:${GH_EVIDENCE_TOKEN}@github.com/mikiacwn/cwn-id56-track-b.git ~/repo
 cd ~/repo/hw/app && git log -1 --format='%h %s'                  # ต้องเป็น commit ที่ push ในขั้น 1.4
-pip install -q vllm peft huggingface_hub pyarrow pillow
+pip install -q vllm peft huggingface_hub pyarrow pillow && pip install -q -U brotli   # brotli 1.1 ทำให้ hf download ล้ม (TypeError: process() takes no keyword arguments)
 python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_count())"   # ต้องได้: True 2
 python3 -c "import vllm, peft, transformers;print(vllm.__version__, peft.__version__, transformers.__version__)"
-apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y nginx psmisc ffmpeg
-huggingface-cli download Qwen/Qwen3-VL-2B-Instruct                # ห้ามตั้ง HF_HUB_OFFLINE=1
+apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y nginx psmisc ffmpeg unzip gcc g++   # gcc: triton คอมไพล์ kernel ตอนเทรน (image runtime ไม่มี)
+hf download Qwen/Qwen3-VL-2B-Instruct                           # ห้ามตั้ง HF_HUB_OFFLINE=1
 source ai/serve/rental_env.sh                                      # HW_DIR · LOG_DIR · NONCE · STUDENT_TAG · ulimit
 read -rs AI_API_KEY && export AI_API_KEY                           # สุ่มบนเครื่องเรา: openssl rand -hex 24 (ใช้ค่าเดียวกันใน .env ของเว็บ)
 mkdir -p ~/hw/hidden_eval && cd ~/hw && unzip -oq ~/hidden_eval_p08_receiptrush.zip && cd ~/repo/hw/app
@@ -256,3 +257,18 @@ grep -n '✍' hw/drafts/*.md       # เขียนส่วนที่ต้�
 | loadgen ล้มกลาง ladder | `python3 ai/loadgen/loadgen.py --summarize` ดูขั้นที่มี แล้ว `run_load.sh --from <cX>` (ขั้นซ้ำจะเป็น run 2 · ตัวตรวจใช้ run 1) |
 | recorder push ไม่ได้ | `tail ~/recorder.log` · เน็ต/โทเค็น · recorder ลองใหม่รอบถัดไปเอง (K3: ห่างกันต้อง ≤ 15 นาที) |
 | เว็บส่งภาพต้นฉบับ (log ขึ้น `sharp unavailable`) | build image ใหม่ `docker compose build web` · ตรวจด้วยคำสั่ง `node -e "import('sharp')"` ในขั้น 5 |
+| `hf download` ล้มด้วย `TypeError: process() takes no keyword arguments` | `pip install -U brotli` (httpx2 ต้องการ Brotli ≥ 1.2) แล้วรันซ้ำ · `huggingface-cli` ไม่มีแล้วใน huggingface_hub 2.x ใช้ `hf download` |
+| เทรนล้มทันทีด้วย `RuntimeError: Failed to find C compiler` (triton) | `apt-get install -y gcc g++` แล้วรัน torchrun ซ้ำ (ยังอยู่ในช่วง `train` เดิม · ไฟล์ผลถูกเขียนทับ) |
+| `nginx -t`: `could not build map_hash, you should increase map_hash_bucket_size: 64` | conf ทั้ง 3 ไฟล์มี `map_hash_bucket_size 128;` แล้ว (key ยาว 48 ตัวอักษร) |
+| `capture.py`: `scp: dest open ... No such file or directory` | capture.py สร้างโฟลเดอร์ `timelapse/frames/` ให้เองก่อนส่งภาพแรกแล้ว · ภาพที่ส่งไม่สำเร็จให้ลบทิ้งแล้วเริ่ม capture ใหม่ (เลขภาพเริ่ม 0001 ใหม่) |
+
+## บันทึกวันเช่าจริง (20 ธ.ค. 2026 · instance 66892954 · 2× RTX 4090)
+
+- เครื่องสร้างโดยไม่มี `-p 8080 -p 8090` (ใช้ SSH tunnel อย่างเดียว) · แทร็ก A เช่าพร้อมกัน จึงใช้พอร์ตบนเครื่องเรา 28080 (→ 8080) · 28090 (→ 8090) · dashboard 8095 และเว็บ `.env` ตั้ง `AI_BASE_URL=http://host.docker.internal:28080` · `server.py` ใช้ `REMOTE_STATE_URL=http://127.0.0.1:28090/state`
+- ไม่มี CLI `vastai` บนเครื่องเรา: อ่านข้อมูลเครื่องจาก `GET https://console.vast.ai/api/v0/instances/<id>/` (คีย์ `instances`) แล้วส่งเข้า `vast_evidence.py strip`
+- `pip install vllm` (0.35.0) เปลี่ยน torch เป็น 2.14.0+cu130 · `torch.cuda.is_available()` ยังเป็น `True 2`
+- push แรกของ recorder ได้ 403 เพราะ token ยังไม่มีสิทธิ์ Contents: write · แก้สิทธิ์ token เดิมบน GitHub แล้ว recorder push สำเร็จเองรอบถัดไป (04:56:55Z · 8 นาทีหลัง heartbeat แรก · ไม่เกิน 15 นาทีของ K3)
+
+- เวลาจริง (UTC): setup 04:48:52 · train 05:04:08–05:17:19 (เทรน 9.9 นาที) · serve 05:17 · eval 05:21–05:23 · C1 05:23–05:25 · load 05:26:48–05:59 (c1 · c2 · c3 + ฉาก gpu-load) · failover 05:59:17 · teardown 06:02:26 · recorder ปิด 06:11:38 (`final_push=ok` · 584 บรรทัด) · ลบเครื่อง 06:12:16 · backcheck 06:13
+- เว็บของเรา (พอร์ต 3430) ใช้สลับกับแทร็ก A ผ่าน `_private/web.lock`: C1 ก่อน แล้วคืนล็อกให้แทร็ก A ระหว่าง ladder · กลับมาอัด gpu-load / gpu-failover หลัง c3 จบ
+- สิ่งที่เรียนรู้: `max_fails=1 fail_timeout=30s` ไวเกินไปที่ภาระสูง (c3 N = 256: 8002 ตัดการเชื่อมต่อ 1 ครั้ง → NGINX ตอบ `no live upstreams` 463 คำขอใน 22 วินาที · `$upstream_addr` = `receiptrush`) · และบรรทัด `connect() failed` ของ Failover เกิดหลัง `fail_timeout` (ครั้งแรก +31 s) ส่วนวินาทีที่หยุดมีแต่ `recv() failed (104)` / `prematurely closed` · ครั้งหน้าใช้ `max_fails=3 fail_timeout=5s` (ทั้ง 2 เรื่องอยู่ใน `results/serving/SERVING.md` หัวข้อ 4.1)

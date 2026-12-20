@@ -22,3 +22,18 @@ docker compose up -d --build
 ```
 
 เอกสารทั้งหมดอยู่ใน [`hw/`](hw/) · ป้ายเครื่อง `hw-56b-y7d6wx`
+
+## ผลวันเช่า GPU (20 ธ.ค. 2026 · instance 66892954 · 2× RTX 4090 · 1 ครั้ง)
+
+| เรื่อง | ผล | ไฟล์ |
+|---|---|---|
+| เทรน LoRA (M2) | 3 epoch · 300 step · 9.9 นาทีบน 2 GPU (ช่วง `train` 13 นาที) · เลือก `epoch-2` จาก validation | [`train-log.csv`](hw/results/train/train-log.csv) · [`val-log.csv`](hw/results/train/val-log.csv) · [`curves.png`](hw/results/train/curves.png) |
+| คุณภาพบน validation (M4) | total_exact_pct baseline **93.0** → trained **98.0** · items_exact 67.0 → 93.0 | [`COMPARE.md`](hw/results/train/COMPARE.md) |
+| ชุดวัดผลลับ (C2) | baseline 100/100 · trained 100/100 บรรทัด · logprobs ครบ · ผ่าน NGINX ทั้ง 2 GPU (48% / 52%) | [`quality/`](hw/results/quality/) |
+| ขั้น C1 เว็บ → GPU | 10/10 รายการได้สถานะ · request_id พบใน `nginx_access.log` ครบ · 8001 และ 8002 | [`E2E.md`](hw/results/deploy/E2E.md) · [`gpu-e2e.gif`](hw/evidence/gif/gpu-e2e.gif) |
+| ความจุ c1 / c2 / c3 | **2 / 128 / 128** ผู้ใช้พร้อมกัน (SLO: TTFT p95 ≤ 2 s · ≥ 15 tok/s · error < 1%) · c3 ที่ N = 128 ได้ 8052 tok/s | [`SERVING.md`](hw/results/serving/SERVING.md) · [`summary.json`](hw/results/serving/summary.json) · [`gpu-load.gif`](hw/evidence/gif/gpu-load.gif) |
+| Failover | หยุด GPU 1 ที่วินาที 30 ภายใต้ 64 ผู้ใช้ · error [40, 90) = **0** | [`failover_timeline.json`](hw/results/serving/failover_timeline.json) · [`gpu-failover.gif`](hw/evidence/gif/gpu-failover.gif) |
+| ส่งมอบ | ส่งมอบได้แบบมีเงื่อนไข (เว็บ 83/83 · Bug Hunt 3/3 · ข้อจำกัด NGINX `max_fails` ที่ c3 N = 256) | [`DELIVERY.md`](hw/DELIVERY.md) |
+| หลักฐานสด | heartbeat 584 บรรทัด · timelapse train/eval · vast_instance_start/end | branch [`evidence-live`](../../tree/evidence-live/evidence/live) |
+| ค่าใช้จ่าย | รอ `vast_billing.csv` | [`cost.md`](hw/results/cost.md) |
+| ขั้นตอนเช่า | คำสั่งทั้งหมด + สิ่งที่แก้ในวันจริง | [`RUNBOOK.md`](hw/RUNBOOK.md) |

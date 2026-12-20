@@ -1,0 +1,47 @@
+{
+  "tag": "hw-56b-y7d6wx",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 591.4,
+  "best_epoch": 2,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "b6d15d73bc473970216c45f920898bd01a6a562818fd413c3c51b89893ce2a56",
+      "bytes": 64550793
+    }
+  ],
+  "method": "lora",
+  "seed": 2029947805,
+  "selected_checkpoint": "epoch-2",
+  "loop_seconds": 580.1,
+  "adapter_model_safetensors_sha256": "95f1bb65814240b9ade77694da24a4708a0809cf8e59e5e4f9e974c0aa96c4e4",
+  "val_history": [
+    {
+      "epoch": 1,
+      "step": 100,
+      "val_loss": 0.03561096026024291,
+      "total_exact_pct": 98.0,
+      "items_exact_pct": 90.0,
+      "json_valid_pct": 100.0,
+      "truncated": false
+    },
+    {
+      "epoch": 2,
+      "step": 200,
+      "val_loss": 0.032984490406596643,
+      "total_exact_pct": 98.0,
+      "items_exact_pct": 93.0,
+      "json_valid_pct": 100.0,
+      "truncated": false
+    },
+    {
+      "epoch": 3,
+      "step": 300,
+      "val_loss": 0.033768465059444565,
+      "total_exact_pct": 98.0,
+      "items_exact_pct": 93.0,
+      "json_valid_pct": 100.0,
+      "truncated": false
+    }
+  ]
+}

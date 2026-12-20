@@ -31,3 +31,6 @@ hw/app/logs/*.log
 
 # ร่างรายงานจาก tools/make_reports.py · make_e2e_md.py (ย้ายไป results/ หลังเขียนส่วน ✍ แล้ว)
 hw/drafts/
+
+# Live Training Dashboard: ภาพหน้า Vast.ai ล่าสุด (มี IP · ไม่ commit)
+hw/app/dashboard/static/
