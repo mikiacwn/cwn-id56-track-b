@@ -2,7 +2,7 @@
 แบบทดสอบจบการศึกษา Teaching CWN
 
 ชื่อ-นามสกุล: มิกิ อาษาวงค์
-รหัสพนักงาน: <รหัสพนักงาน>
+รหัสพนักงาน: 33680
 เลขผู้สอบ: 56
 repository นี้: แทร็ก B ข้อ 8 ReceiptRush
 
@@ -35,5 +35,5 @@ docker compose up -d --build
 | Failover | หยุด GPU 1 ที่วินาที 30 ภายใต้ 64 ผู้ใช้ · error [40, 90) = **0** | [`failover_timeline.json`](hw/results/serving/failover_timeline.json) · [`gpu-failover.gif`](hw/evidence/gif/gpu-failover.gif) |
 | ส่งมอบ | ส่งมอบได้แบบมีเงื่อนไข (เว็บ 83/83 · Bug Hunt 3/3 · ข้อจำกัด NGINX `max_fails` ที่ c3 N = 256) | [`DELIVERY.md`](hw/DELIVERY.md) |
 | หลักฐานสด | heartbeat 584 บรรทัด · timelapse train/eval · vast_instance_start/end | branch [`evidence-live`](../../tree/evidence-live/evidence/live) |
-| ค่าใช้จ่าย | รอ `vast_billing.csv` | [`cost.md`](hw/results/cost.md) |
+| ค่าใช้จ่าย | **1.390 USD** (2× RTX 4090 · 1.66 ชั่วโมง · ตาม `vast_billing.csv`) | [`cost.md`](hw/results/cost.md) |
 | ขั้นตอนเช่า | คำสั่งทั้งหมด + สิ่งที่แก้ในวันจริง | [`RUNBOOK.md`](hw/RUNBOOK.md) |
