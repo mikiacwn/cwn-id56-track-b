@@ -38,4 +38,4 @@ docker compose up -d --build
 | ค่าใช้จ่าย | **1.390 USD** (2× RTX 4090 · 1.66 ชั่วโมง · ตาม `vast_billing.csv`) | [`cost.md`](hw/results/cost.md) |
 | ขั้นตอนเช่า | คำสั่งทั้งหมด + สิ่งที่แก้ในวันจริง | [`RUNBOOK.md`](hw/RUNBOOK.md) |
 
-> `submission.json` → `hw_final_commit` คือ commit สุดท้ายที่มีเนื้อหางาน (`785bc53`) · commit ที่ติด tag `hw-final` อยู่ถัดจากนั้น 1 commit และเพิ่มเฉพาะค่านี้ เพราะ commit บันทึกรหัสของตัวเองไม่ได้ · รหัส commit ของ tag `hw-final` ส่งทาง Google Form
+> `submission.json` → `hw_final_commit` คือ commit สุดท้ายที่มีเนื้อหางาน (`4504152`) · commit ที่ติด tag `hw-final` อยู่ถัดจากนั้น 1 commit และเพิ่มเฉพาะค่านี้ เพราะ commit บันทึกรหัสของตัวเองไม่ได้ · รหัส commit ของ tag `hw-final` ส่งทาง Google Form
