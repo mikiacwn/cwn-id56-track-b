@@ -38,4 +38,6 @@ docker compose up -d --build
 | ค่าใช้จ่าย | **1.390 USD** (2× RTX 4090 · 1.66 ชั่วโมง · ตาม `vast_billing.csv`) | [`cost.md`](hw/results/cost.md) |
 | ขั้นตอนเช่า | คำสั่งทั้งหมด + สิ่งที่แก้ในวันจริง | [`RUNBOOK.md`](hw/RUNBOOK.md) |
 
+> **ถึงผู้ตรวจ · จุดที่รายงานเอง:** K8 (502 จำนวน 463 คำขอที่ c3 N = 256 · `$upstream_addr` เป็นชื่อกลุ่ม ไม่ใช่เครื่องภายนอก) และ K11 (บรรทัด `connect() failed` มาช้า 31 วินาที แต่มีบรรทัด error ของพอร์ต 8002 ตรงวินาทีที่หยุด) อธิบายพร้อมหลักฐานจากล็อกดิบใน [`SERVING.md`](hw/results/serving/SERVING.md) ข้อ 4 และ 4.1 · การคาดการณ์ C2b อยู่ใน [`COMPARE.md`](hw/results/train/COMPARE.md) ข้อ 4 · ขั้นตอนสาธิตสดอยู่ท้าย [`RUNBOOK.md`](hw/RUNBOOK.md)
+
 > `submission.json` → `hw_final_commit` คือ commit สุดท้ายที่มีเนื้อหางาน (`4504152`) · commit ที่ติด tag `hw-final` อยู่ถัดจากนั้น 1 commit และเพิ่มเฉพาะค่านี้ เพราะ commit บันทึกรหัสของตัวเองไม่ได้ · รหัส commit ของ tag `hw-final` ส่งทาง Google Form

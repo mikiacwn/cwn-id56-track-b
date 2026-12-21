@@ -139,11 +139,11 @@ token ของ `"total": "` และ `"}` ที่อยู่นอกค่
 
 ข้อมูลที่ห้ามใช้: split `test` (100 ใบ) ของ CORD-v2 ไม่ถูกดาวน์โหลดเข้า `split.json` และไม่ใช้เลือก checkpoint หรือปรับ prompt
 
-## 6. การสร้างไฟล์ทดสอบ (`test/fixtures/make_fixtures.py`)
+## 6. การสร้างไฟล์ทดสอบ (`hw/test/e2e/helpers/files.ts`)
 
 - สร้าง JPG 600 × 900 พื้นขาว มีข้อความชื่อไฟล์ ด้วย Pillow ตามรายชื่อในข้อ 2 และ 4 (คุณภาพ 85 · ขนาดราว 15–30 KB)
 - ไฟล์ขนาดพอดี (TC-G2-1 ถึง TC-G2-3): สร้าง JPG ปกติแล้วเติมไบต์ `0x00` หลัง marker จบภาพ `FF D9` จนได้ 5,242,879 · 5,242,880 · 5,242,881 ไบต์พอดี (magic bytes ยังเป็น JPG) · ตรวจด้วย `os.path.getsize`
 - PNG จริงด้วย `Image.save(..., "PNG")` · PDF ด้วย `Image.save(..., "PDF")` · ไฟล์ปลอมเป็นข้อความ `not an image` ตั้งชื่อ `.jpg`
 - ชุดที่ต้องการชื่อไม่ซ้ำใช้ข้อความต่อท้าย `_01` … `_31` · `_n01` … `_n10` · `_u01` … `_u10`
-- ไฟล์ทดสอบเก็บใน `test/fixtures/` ยกเว้นไฟล์ขนาด 5 MB 3 ไฟล์ที่สร้างตอนรันและอยู่ใน `.gitignore`
-- unit test ของข้อ 3 เก็บเป็น JSON ชุดเดียว (`test/fixtures/answer_cases.json`) ให้ทั้ง `answer.ts` และ `answer.py` อ่านไปทดสอบ
+- ไฟล์ตั้งต้นเก็บใน `hw/test/e2e/fixtures/` (`base.jpg` · `base.png` · `base.gif`) ไฟล์อื่นสร้างตอนรันโดย `helpers/files.ts` (แผนเดิมในระยะ A คือสคริปต์ Pillow `make_fixtures.py` · ของจริงทำใน TypeScript ด้วยวิธีเดียวกัน) ยกเว้นไฟล์ขนาด 5 MB 3 ไฟล์ที่สร้างตอนรันและอยู่ใน `.gitignore`
+- unit test ของข้อ 3 เก็บเป็น JSON ชุดเดียว (`hw/app/web/lib/answer.cases.json`) ให้ทั้ง `answer.ts` และ `answer.py` อ่านไปทดสอบ

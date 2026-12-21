@@ -6,7 +6,7 @@
 
 | รอบ | หมายเหตุ | จำนวน test | ผ่าน | ไม่ผ่าน | ข้าม | หลักฐาน |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-18 รอบแรก (ก่อนเพิ่ม TC-RES-2 · TC-G8-7) | 81 | 79 | 2 | 0 | [`run1.log`](evidence/d4/run1.log) · [`run1-results.json`](evidence/d4/run1-results.json) |
+| 1 | 2026-12-19 รอบแรก (ก่อนเพิ่ม TC-RES-2 · TC-G8-7) | 81 | 79 | 2 | 0 | [`run1.log`](evidence/d4/run1.log) · [`run1-results.json`](evidence/d4/run1-results.json) |
 | 2 | 2026-12-19 ครบ 83 TC | 83 | 81 | 2 | 0 | [`run2.log`](evidence/d4/run2.log) · [`run2-results.json`](evidence/d4/run2-results.json) |
 | 3 | หลังแก้ upstream ในเว็บ + ลอง `resolve` ใน NGINX | 83 | 82 | 1 | 0 | [`run3.log`](evidence/d4/run3.log) · [`run3-results.json`](evidence/d4/run3-results.json) |
 | 4 | หลังถอน `resolve` | 83 | 83 | 0 | 0 | [`run4.log`](evidence/d4/run4.log) · [`run4-results.json`](evidence/d4/run4-results.json) |

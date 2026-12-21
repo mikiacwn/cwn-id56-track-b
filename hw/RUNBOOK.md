@@ -262,6 +262,44 @@ grep -n '✍' hw/drafts/*.md       # เขียนส่วนที่ต้�
 | `nginx -t`: `could not build map_hash, you should increase map_hash_bucket_size: 64` | conf ทั้ง 3 ไฟล์มี `map_hash_bucket_size 128;` แล้ว (key ยาว 48 ตัวอักษร) |
 | `capture.py`: `scp: dest open ... No such file or directory` | capture.py สร้างโฟลเดอร์ `timelapse/frames/` ให้เองก่อนส่งภาพแรกแล้ว · ภาพที่ส่งไม่สำเร็จให้ลบทิ้งแล้วเริ่ม capture ใหม่ (เลขภาพเริ่ม 0001 ใหม่) |
 
+## ภาคผนวก · สาธิตสด 10 นาที (ถ้าผู้สอนเรียก)
+
+เงื่อนไขตามโจทย์: เช่าเครื่อง GPU 1 ใบ · โหลด weights จาก Release `hw-final` · รันกับรายการใหม่ 10 รายการที่ผู้สอนส่งให้ตอนนั้น · ขั้นตอนนี้ใช้สคริปต์ชุดเดียวกับวันเช่าจริง แต่**ยังไม่ได้ซ้อมบนเครื่องเช่าเครื่องใหม่**
+
+เตรียมก่อนถึงเวลานัด (ประมาณ 15 นาที · ไม่นับใน 10 นาที): เช่า GPU 1 ใบ VRAM ≥ 24 GB (image เดียวกับวันเช่าจริง) แล้วติดตั้งตามขั้นที่ 2
+
+```bash
+git clone https://github.com/mikiacwn/cwn-id56-track-b.git ~/repo && cd ~/repo/hw/app
+pip install -q vllm peft huggingface_hub pyarrow pillow && pip install -q -U brotli
+apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y nginx psmisc unzip curl
+hf download Qwen/Qwen3-VL-2B-Instruct
+source ai/serve/rental_env.sh && read -rs AI_API_KEY && export AI_API_KEY      # key ใหม่สำหรับการสาธิต
+```
+
+ช่วงสาธิต (แชร์จอ):
+
+```bash
+# 1) โหลด weights จาก Release แล้วตรวจ sha256 ให้ตรงกับ model-card.json
+mkdir -p ~/hw/results/train && cd ~/hw
+curl -sL -o adapter.tar.gz https://github.com/mikiacwn/cwn-id56-track-b/releases/download/hw-final/adapter.tar.gz
+sha256sum adapter.tar.gz      # b6d15d73bc473970216c45f920898bd01a6a562818fd413c3c51b89893ce2a56
+tar -xzf adapter.tar.gz -C ~/hw && ls ~/hw/adapter               # ไฟล์ในแพ็กอยู่ใต้ adapter/ → ต้องเห็น adapter_config.json · adapter_model.safetensors
+cp ~/repo/hw/results/train/train-config.json ~/hw/results/train/
+
+# 2) เปิด vLLM 1 replica + NGINX แบบ c1
+cd ~/repo/hw/app && bash ai/serve/start_c1.sh && bash ai/serve/install_nginx.sh c1
+curl -s -H "Authorization: Bearer $AI_API_KEY" http://127.0.0.1:8080/v1/models | head -c 300; echo      # มี receiptrush
+
+# 3) รัน 10 รายการของผู้สอน (โฟลเดอร์ต้องมี manifest.csv คอลัมน์ id,sha256 และไฟล์ภาพชื่อตาม id)
+python3 ai/eval/eval_hidden.py --model trained --hidden-dir ~/demo_items --image-size 1024
+head -3 ~/hw/results/quality/predictions.jsonl
+```
+
+- ถ้าผู้สอนส่งมาเฉพาะภาพ ไม่มี `manifest.csv`: สร้างด้วย `cd ~/demo_items && (echo id,sha256; for f in *.jpg; do echo "${f%.*},$(sha256sum "$f" | cut -d' ' -f1)"; done) > manifest.csv`
+- สคริปต์เตือนว่า manifest มี 10 id (โจทย์กำหนด 100) เป็นเรื่องปกติของการสาธิต
+- เวลาที่คาด: โหลดโมเดลเข้า GPU ≈ 2 นาที (โมเดลฐานดาวน์โหลดไว้แล้วในขั้นเตรียม) · 10 รายการ ≈ 10–20 วินาที
+- จบแล้วลบเครื่องทันที และไม่ commit ภาพของผู้สอน
+
 ## บันทึกวันเช่าจริง (20 ธ.ค. 2026 · instance 66892954 · 2× RTX 4090)
 
 - เครื่องสร้างโดยไม่มี `-p 8080 -p 8090` (ใช้ SSH tunnel อย่างเดียว) · แทร็ก A เช่าพร้อมกัน จึงใช้พอร์ตบนเครื่องเรา 28080 (→ 8080) · 28090 (→ 8090) · dashboard 8095 และเว็บ `.env` ตั้ง `AI_BASE_URL=http://host.docker.internal:28080` · `server.py` ใช้ `REMOTE_STATE_URL=http://127.0.0.1:28090/state`
